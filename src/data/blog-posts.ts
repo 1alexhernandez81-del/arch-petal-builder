@@ -1,3 +1,10 @@
+import galleryBackdrop2Img from "@/assets/gallery-backdrop-2.jpg";
+import eventStylingImg from "@/assets/event-styling.jpg";
+import drapedBackdropImg from "@/assets/draped-backdrop.jpg";
+import flowerWallImg from "@/assets/flower-wall.jpg";
+import galleryEvent2Img from "@/assets/gallery-event-2.jpg";
+import galleryArch2Img from "@/assets/gallery-arch-2.jpg";
+
 export interface BlogPost {
   id: number;
   slug: string;
@@ -5,8 +12,7 @@ export interface BlogPost {
   category: string;
   excerpt: string;
   date: string;
-  color: string;
-  borderClass?: string;
+  image: string;
   body: string;
 }
 
@@ -17,10 +23,10 @@ export const blogPosts: BlogPost[] = [
     category: "Inspiration",
     title: "10 Stunning Baby Shower Backdrop Ideas for Bay Area Celebrations",
     date: "April 10, 2026",
-    color: "bg-brand-blush",
+    image: galleryBackdrop2Img,
     excerpt: "Planning a baby shower in San Francisco, Oakland, or the greater Bay Area? These backdrop ideas will help you create a celebration your guests will never forget.",
     body: `<h2>Why a Great Backdrop Matters for Baby Showers</h2>
-<p>A baby shower is one of those milestone celebrations where every detail counts. The backdrop sets the tone for the entire event — it is the first thing guests see when they walk in, the focal point of every photo, and the element that ties the entire design together. Whether you are hosting a small gathering at home or renting a venue in San Francisco, the right backdrop transforms a space from ordinary to extraordinary.</p>
+<p>A baby shower is one of those milestone celebrations where every detail counts. The backdrop sets the tone for the entire event. It is the first thing guests see when they walk in, the focal point of every photo, and the element that ties the entire design together. Whether you are hosting a small gathering at home or renting a venue in San Francisco, the right backdrop transforms a space from ordinary to extraordinary.</p>
 <p>In the Bay Area, where creativity and aesthetics are part of the culture, guests expect a beautifully styled celebration. A well-designed baby shower backdrop Bay Area hosts create can make your event feel polished, intentional, and memorable. Here are ten ideas to inspire your planning.</p>
 
 <h2>Flower Wall Ideas</h2>
@@ -35,16 +41,16 @@ export const blogPosts: BlogPost[] = [
 <h3>Organic Balloon Arch in Muted Tones</h3>
 <p>Organic-style balloon garlands have replaced the structured balloon arches of the past. Think clusters of matte, pastel, and chrome balloons in sage, dusty rose, and cream. These work exceptionally well for baby shower decorations Sacramento and Bay Area hosts love because they feel modern without being overdone.</p>
 <h3>Gender Reveal Balloon Arch</h3>
-<p>For a gender reveal shower, consider a half-and-half balloon arch — one side in soft blues and the other in blush pinks. Add a confetti-filled balloon in the center for the big reveal moment. This design creates an interactive experience that doubles as decor.</p>
+<p>For a gender reveal shower, consider a half-and-half balloon arch: one side in soft blues and the other in blush pinks. Add a confetti-filled balloon in the center for the big reveal moment. This design creates an interactive experience that doubles as decor.</p>
 
 <h2>Draped Fabric Backdrop Ideas</h2>
 <h3>Sheer White Draping with Fairy Lights</h3>
-<p>Flowing sheer white fabric draped behind the gift table or dessert display adds romance and softness. When layered with string lights, the effect is warm and inviting — perfect for evening baby showers at Bay Area restaurants or loft venues.</p>
+<p>Flowing sheer white fabric draped behind the gift table or dessert display adds romance and softness. When layered with string lights, the effect is warm and inviting, perfect for evening baby showers at Bay Area restaurants or loft venues.</p>
 <h3>Layered Fabric with Floral Accents</h3>
 <p>Combine draped fabric with silk floral clusters at the top corners or cascading down the sides. This mixed-material approach adds dimension and creates a high-end look that photographs beautifully.</p>
 
 <h2>Choosing the Right Backdrop for Your Venue</h2>
-<p>The best backdrop depends on your venue. For small home celebrations, a single flower wall or balloon arch is usually sufficient. For larger venues, you might want a combination — perhaps an arch at the entrance and a flower wall behind the main table. Consider the ceiling height, natural lighting, and wall color of your venue when selecting your backdrop style and color palette.</p>
+<p>The best backdrop depends on your venue. For small home celebrations, a single flower wall or balloon arch is usually sufficient. For larger venues, you might want a combination, perhaps an arch at the entrance and a flower wall behind the main table. Consider the ceiling height, natural lighting, and wall color of your venue when selecting your backdrop style and color palette.</p>
 
 <h3>Bay Area Venues That Work Well with Event Styling</h3>
 <p>Some of our favorite Bay Area venues for styled baby showers include backyard spaces in Walnut Creek and Danville, loft-style venues in Oakland and San Francisco, and restaurant private rooms throughout the East Bay and Peninsula. Each venue type offers different opportunities for backdrop placement and design.</p>
@@ -58,10 +64,10 @@ export const blogPosts: BlogPost[] = [
     category: "Planning",
     title: "How Much Does Event Styling Cost in Sacramento? A 2026 Guide",
     date: "April 8, 2026",
-    color: "bg-brand-champagne",
+    image: eventStylingImg,
     excerpt: "From balloon arches to full event design, here is what you can expect to invest in professional event styling in the Sacramento area.",
     body: `<h2>Overview of Event Styling Prices in Sacramento</h2>
-<p>If you are planning an event in the Sacramento area and want it to look polished, elevated, and Instagram-worthy, you have probably started looking into professional event styling. The good news is that professional styling is more accessible than most people think — and the results speak for themselves.</p>
+<p>If you are planning an event in the Sacramento area and want it to look polished, elevated, and Instagram-worthy, you have probably started looking into professional event styling. The good news is that professional styling is more accessible than most people think, and the results speak for themselves.</p>
 <p>Sacramento event styling costs vary depending on the type of installation, the complexity of the design, and the vendor you choose. Here is a realistic breakdown of what you can expect to invest in 2026.</p>
 
 <h2>What Affects Event Styling Pricing</h2>
@@ -98,10 +104,10 @@ export const blogPosts: BlogPost[] = [
     category: "Trends",
     title: "Bridal Shower Decor Trends to Watch in 2026",
     date: "April 5, 2026",
-    color: "bg-brand-sage",
+    image: drapedBackdropImg,
     excerpt: "From modern arches to textured balloon installations, these are the bridal shower decor trends defining 2026 celebrations.",
     body: `<h2>The Evolution of Bridal Shower Design</h2>
-<p>Bridal showers have come a long way from pastel streamers and paper bells. In 2026, brides and their planning committees are embracing a more curated, design-forward approach to shower decor. The emphasis has shifted from quantity to quality — fewer, more impactful design elements that create a cohesive visual experience and photograph beautifully.</p>
+<p>Bridal showers have come a long way from pastel streamers and paper bells. In 2026, brides and their planning committees are embracing a more curated, design-forward approach to shower decor. The emphasis has shifted from quantity to quality: fewer, more impactful design elements that create a cohesive visual experience and photograph beautifully.</p>
 <p>Here are the top bridal shower decor trends we are seeing across the Bay Area and Sacramento this year.</p>
 
 <h2>Organic and Textured Balloon Designs</h2>
@@ -109,7 +115,7 @@ export const blogPosts: BlogPost[] = [
 <p>Texture is the key differentiator in 2026. Mixing matte, pearl, and chrome finishes within a single installation creates visual depth. Some of our most popular bridal shower balloon designs this year combine matte dusty rose, chrome gold, and pearl white for a sophisticated, feminine look.</p>
 
 <h2>Earth-Tone Color Palettes</h2>
-<p>Bright pastels are taking a backseat to muted, earth-inspired tones. Sage green, terracotta, dusty mauve, warm taupe, and creamy ivory are dominating bridal shower color palettes in 2026. These colors feel grounded, sophisticated, and timeless — and they work beautifully across different venue types and lighting conditions.</p>
+<p>Bright pastels are taking a backseat to muted, earth-inspired tones. Sage green, terracotta, dusty mauve, warm taupe, and creamy ivory are dominating bridal shower color palettes in 2026. These colors feel grounded, sophisticated, and timeless, and they work beautifully across different venue types and lighting conditions.</p>
 <p>The earth-tone trend also extends to florals. Dried and preserved botanicals mixed with silk florals in warm neutral tones create arrangements that feel organic and modern.</p>
 
 <h2>Arches as the New Centerpiece</h2>
@@ -117,7 +123,7 @@ export const blogPosts: BlogPost[] = [
 <p>The versatility of arches is part of their appeal. A single arch styled with a combination of draping, balloons, and silk florals can serve as the only major design element in a space and still make the entire event feel fully designed.</p>
 
 <h2>Silk Florals for Sustainability and Consistency</h2>
-<p>More and more brides are choosing silk florals over fresh flowers for their bridal showers — and the quality has never been better. Premium silk florals are virtually indistinguishable from fresh in photos, and they offer several practical advantages: they are weather-proof, they do not wilt during long events, and they can be reused or repurposed.</p>
+<p>More and more brides are choosing silk florals over fresh flowers for their bridal showers, and the quality has never been better. Premium silk florals are virtually indistinguishable from fresh in photos, and they offer several practical advantages: they are weather-proof, they do not wilt during long events, and they can be reused or repurposed.</p>
 <p>Sustainability is also driving this trend. Silk florals eliminate the waste associated with fresh flower arrangements, which resonates with eco-conscious couples planning their celebrations.</p>
 
 <h2>Mixed Materials and Layered Design</h2>
@@ -135,10 +141,10 @@ export const blogPosts: BlogPost[] = [
     category: "Planning",
     title: "The Complete Guide to Renting a Flower Wall in San Francisco",
     date: "April 1, 2026",
-    color: "bg-brand-dusty-rose",
+    image: flowerWallImg,
     excerpt: "Everything you need to know before renting a flower wall for your event in San Francisco, from sizing to setup to getting the best photos.",
     body: `<h2>What Is a Flower Wall?</h2>
-<p>A flower wall is a large panel covered in silk or fresh flowers, designed to serve as a stunning backdrop for events. Flower walls have become one of the most popular event decor elements in the past few years, and for good reason — they create an immediate visual impact, serve as a built-in photo backdrop, and elevate any space from ordinary to extraordinary.</p>
+<p>A flower wall is a large panel covered in silk or fresh flowers, designed to serve as a stunning backdrop for events. Flower walls have become one of the most popular event decor elements in the past few years, and for good reason: they create an immediate visual impact, serve as a built-in photo backdrop, and elevate any space from ordinary to extraordinary.</p>
 <p>Flower walls are used at virtually every type of event: weddings, baby showers, bridal showers, birthday parties, corporate events, brand activations, and even retail displays. In San Francisco, where events are often held in intimate spaces with character, a flower wall can transform a simple room into something magazine-worthy.</p>
 
 <h2>Standard Flower Wall Sizing</h2>
@@ -168,7 +174,7 @@ export const blogPosts: BlogPost[] = [
 <p>Silk flower wall rentals in San Francisco typically range from $400 to $600 for a standard 8x8 panel, including delivery and setup. Premium options with custom colors, mixed floral varieties, or larger sizes may cost more. Fresh flower walls start at $2,000 and go up significantly from there.</p>
 
 <h2>How Arch & Petal Co. Handles Flower Wall Rentals</h2>
-<p>At Arch & Petal Co., our silk flower wall rentals start at $500 and include custom color consultation, delivery, professional setup, and same-day breakdown. We serve the entire San Francisco Bay Area and Sacramento region. Every installation is handled by our team — you do not need to do anything except enjoy your event and take beautiful photos. Contact us for a custom quote.</p>`,
+<p>At Arch & Petal Co., our silk flower wall rentals start at $500 and include custom color consultation, delivery, professional setup, and same-day breakdown. We serve the entire San Francisco Bay Area and Sacramento region. Every installation is handled by our team. You do not need to do anything except enjoy your event and take beautiful photos. Contact us for a custom quote.</p>`,
   },
   {
     id: 5,
@@ -176,8 +182,7 @@ export const blogPosts: BlogPost[] = [
     category: "Inspiration",
     title: "Elevated Birthday Party Balloon Decor That Actually Looks Amazing",
     date: "March 28, 2026",
-    color: "bg-brand-warm-white",
-    borderClass: "border border-brand-beige",
+    image: galleryEvent2Img,
     excerpt: "Forget basic balloon bouquets. These modern balloon decor ideas will make your next birthday party feel elevated and Instagram-worthy.",
     body: `<h2>The Shift from Basic to Beautiful</h2>
 <p>Birthday party balloon decor has undergone a massive transformation. The days of simple helium-filled bouquets tied to chair backs are behind us. Today, balloon installations are sculptural, artistic, and designed with the same intentionality as floral arrangements. The result is birthday party decor that feels elevated, modern, and genuinely impressive.</p>
@@ -189,7 +194,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Color Palette Ideas by Age Group</h2>
 <h3>First Birthdays and Toddlers</h3>
-<p>Soft, muted palettes are trending for little ones — think dusty pink, sage green, soft peach, and warm ivory. Pastel rainbows in muted tones are also popular. The key is to choose colors that feel sophisticated rather than primary and bold.</p>
+<p>Soft, muted palettes are trending for little ones. Think dusty pink, sage green, soft peach, and warm ivory. Pastel rainbows in muted tones are also popular. The key is to choose colors that feel sophisticated rather than primary and bold.</p>
 <h3>Kids (Ages 5-12)</h3>
 <p>For older kids, themed color palettes work well. A princess party might use blush, gold, and lavender. A safari theme could feature olive green, tan, and burnt orange. The balloon colors tie the entire theme together without needing excessive themed decor.</p>
 <h3>Milestone Birthdays (16, 21, 30, 40, 50+)</h3>
@@ -212,7 +217,7 @@ export const blogPosts: BlogPost[] = [
 <p>Some venues pair especially well with balloon installations. In the Bay Area, backyard celebrations, loft venues, and restaurant private rooms all offer great opportunities for balloon styling. In Sacramento, community centers, park pavilions, and home gatherings are popular settings. The key is choosing a venue with enough ceiling height for arch installations and wall space for garland designs.</p>
 
 <h2>Let Us Style Your Birthday Party</h2>
-<p>At Arch & Petal Co., we create custom balloon installations for birthday parties across the Bay Area and Sacramento. From a simple garland accent to a full balloon arch with florals and neon, we design, deliver, install, and break down — so you can focus on celebrating. Get in touch for a free quote.</p>`,
+<p>At Arch & Petal Co., we create custom balloon installations for birthday parties across the Bay Area and Sacramento. From a simple garland accent to a full balloon arch with florals and neon, we design, deliver, install, and break down, so you can focus on celebrating. Get in touch for a free quote.</p>`,
   },
   {
     id: 6,
@@ -220,27 +225,26 @@ export const blogPosts: BlogPost[] = [
     category: "Inspiration",
     title: "5 Wedding Arch Styles Perfect for Outdoor Bay Area Ceremonies",
     date: "March 25, 2026",
-    color: "bg-brand-ivory",
-    borderClass: "border border-brand-beige",
+    image: galleryArch2Img,
     excerpt: "From romantic draped arches to modern geometric designs, find the perfect ceremony arch for your Bay Area outdoor wedding.",
     body: `<h2>The Ceremony Arch as a Design Statement</h2>
-<p>The ceremony arch is arguably the single most important design element at a wedding. It frames the couple during their vows, serves as the backdrop for ceremony photos, and sets the visual tone for the entire celebration. For outdoor Bay Area weddings — whether in a vineyard, garden, beach, or park — the right arch style can elevate the natural setting and create a truly unforgettable moment.</p>
+<p>The ceremony arch is arguably the single most important design element at a wedding. It frames the couple during their vows, serves as the backdrop for ceremony photos, and sets the visual tone for the entire celebration. For outdoor Bay Area weddings, whether in a vineyard, garden, beach, or park, the right arch style can elevate the natural setting and create a truly unforgettable moment.</p>
 <p>Here are five wedding arch styles that are perfect for outdoor ceremonies in the Bay Area.</p>
 
 <h2>1. Round Arch with Cascading Florals</h2>
-<p>The round or circular arch is the most romantic and classic option. When styled with cascading silk florals — roses, peonies, and trailing greenery flowing from the top and sides — it creates a lush, garden-inspired focal point. This style works beautifully in vineyard settings, botanical gardens, and estate venues throughout Napa, Sonoma, and the East Bay.</p>
-<p>For Bay Area outdoor weddings, we recommend soft, neutral floral palettes — ivory, blush, champagne, and sage — that complement the natural landscape without competing with it. The round shape frames the couple perfectly and creates a stunning circle of beauty in photos.</p>
+<p>The round or circular arch is the most romantic and classic option. When styled with cascading silk florals like roses, peonies, and trailing greenery flowing from the top and sides, it creates a lush, garden-inspired focal point. This style works beautifully in vineyard settings, botanical gardens, and estate venues throughout Napa, Sonoma, and the East Bay.</p>
+<p>For Bay Area outdoor weddings, we recommend soft, neutral floral palettes such as ivory, blush, champagne, and sage that complement the natural landscape without competing with it. The round shape frames the couple perfectly and creates a stunning circle of beauty in photos.</p>
 
 <h2>2. Triangular Arch with Minimal Greenery</h2>
 <p>For couples who prefer a modern, minimalist aesthetic, the triangular or A-frame arch is a striking choice. The geometric lines create clean visual impact, and when styled with just a touch of greenery or a small floral cluster at the apex, the result is elegant simplicity.</p>
 <p>Triangular arches pair exceptionally well with modern venues, urban rooftop ceremonies, and minimalist wedding themes. The angular shape contrasts beautifully with the organic curves of outdoor landscapes, creating visual interest through contrast.</p>
 
 <h2>3. Draped Fabric Arch with Soft Lighting</h2>
-<p>A draped fabric arch adds romance, movement, and softness to outdoor ceremonies. Flowing sheer fabric in white, ivory, or champagne catches the breeze and creates an ethereal, dreamlike atmosphere. When paired with delicate string lights or fairy lights woven through the fabric, the effect is magical — especially for late afternoon or golden hour ceremonies.</p>
+<p>A draped fabric arch adds romance, movement, and softness to outdoor ceremonies. Flowing sheer fabric in white, ivory, or champagne catches the breeze and creates an ethereal, dreamlike atmosphere. When paired with delicate string lights or fairy lights woven through the fabric, the effect is magical, especially for late afternoon or golden hour ceremonies.</p>
 <p>This style is particularly well-suited for beach ceremonies along the Northern California coast and garden weddings where you want to add softness and warmth. The fabric moves naturally with the wind, creating a living, breathing design element that photographs differently in every shot.</p>
 
 <h2>4. Hexagonal Arch with Mixed Materials</h2>
-<p>The hexagonal arch is a modern classic that offers a unique geometric shape without feeling too angular. The six-sided frame provides multiple attachment points for mixed-material styling — combine silk florals on one section, balloon clusters on another, and draped fabric on a third for a rich, eclectic look.</p>
+<p>The hexagonal arch is a modern classic that offers a unique geometric shape without feeling too angular. The six-sided frame provides multiple attachment points for mixed-material styling. Combine silk florals on one section, balloon clusters on another, and draped fabric on a third for a rich, eclectic look.</p>
 <p>Hexagonal arches are versatile enough to work in virtually any outdoor setting. They are particularly popular for Bay Area park weddings, backyard celebrations, and venue gardens where you want a design that feels intentional and curated.</p>
 
 <h2>5. Asymmetrical Floral Arch for Modern Couples</h2>
@@ -248,7 +252,7 @@ export const blogPosts: BlogPost[] = [
 <p>This style is perfect for couples who want something unique and design-forward. It works especially well at modern venues, art galleries, and urban outdoor spaces in San Francisco and Oakland. The asymmetry creates dramatic photo compositions and a sense of artistic intention.</p>
 
 <h2>How Weather and Venue Affect Arch Choice</h2>
-<p>The Bay Area is known for its microclimates, and weather should factor into your arch decision. Coastal venues can be windy — draped fabric arches need to be secured properly, and lightweight balloon elements may need to be avoided. Inland venues in the East Bay, South Bay, and Wine Country tend to be calmer and can accommodate any style.</p>
+<p>The Bay Area is known for its microclimates, and weather should factor into your arch decision. Coastal venues can be windy. Draped fabric arches need to be secured properly, and lightweight balloon elements may need to be avoided. Inland venues in the East Bay, South Bay, and Wine Country tend to be calmer and can accommodate any style.</p>
 <p>Consider the natural backdrop of your venue as well. A venue with dramatic views (ocean, mountains, city skyline) may call for a simpler arch that does not compete with the scenery. A plainer venue benefits from a more elaborate arch that becomes the primary visual focal point.</p>
 
 <h2>Design Your Dream Ceremony Arch</h2>

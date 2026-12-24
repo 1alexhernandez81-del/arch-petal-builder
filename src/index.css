@@ -20,7 +20,7 @@
     --secondary-foreground: 0 0% 10%;
 
     --muted: 33 20% 90%;
-    --muted-foreground: 0 0% 60%;
+    --muted-foreground: 30 8% 34%;
 
     --accent: 0 29% 85%;
     --accent-foreground: 0 0% 10%;
@@ -30,7 +30,7 @@
 
     --border: 30 18% 86%;
     --input: 30 18% 86%;
-    --ring: 37 22% 69%;
+    --ring: 36 34% 38%;
 
     --radius: 0rem;
 
@@ -86,6 +86,11 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
 .animate-fade-in-up {
   animation: fade-in-up 0.7s ease-out forwards;
   opacity: 0;
@@ -101,7 +106,7 @@
 }
 
 .prose-custom p {
-  @apply font-body font-light text-sm md:text-base text-muted-foreground leading-[1.8] mb-4;
+  @apply font-body text-base text-muted-foreground leading-[1.8] mb-4;
 }
 
 .prose-custom strong {

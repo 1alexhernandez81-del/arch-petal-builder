@@ -14,7 +14,7 @@ const ScrollReveal = ({ children, className = "" }: { children: ReactNode; class
           observer.unobserve(el);
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.05, rootMargin: "0px 0px 80px 0px" }
     );
 
     observer.observe(el);
@@ -22,7 +22,7 @@ const ScrollReveal = ({ children, className = "" }: { children: ReactNode; class
   }, []);
 
   return (
-    <div ref={ref} className={`opacity-0 ${className}`}>
+    <div ref={ref} className={`reveal opacity-0 ${className}`}>
       {children}
     </div>
   );

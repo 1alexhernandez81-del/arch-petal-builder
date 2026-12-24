@@ -5,20 +5,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-body text-[11px] uppercase tracking-[3px] ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-body font-medium text-[12px] uppercase tracking-[2px] ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-brand-champagne text-white hover:bg-brand-taupe",
+        default: "bg-brand-onyx text-brand-ivory hover:bg-brand-bronze",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-brand-champagne bg-transparent text-brand-champagne hover:bg-brand-champagne hover:text-white",
+        outline: "border border-brand-onyx/40 bg-transparent text-brand-onyx hover:border-brand-onyx hover:bg-brand-onyx hover:text-brand-ivory",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-brand-champagne underline-offset-4 hover:underline",
+        link: "text-brand-bronze underline-offset-4 hover:underline",
       },
       size: {
         default: "px-8 py-3.5",
-        sm: "px-6 py-2.5",
+        sm: "px-6 py-3",
         lg: "px-10 py-4",
         icon: "h-10 w-10",
       },

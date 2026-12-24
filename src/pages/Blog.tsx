@@ -18,8 +18,8 @@ const BlogPage = () => {
       <section className="bg-brand-warm-white pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <ScrollReveal>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-brand-onyx tracking-[4px] mb-4">Journal</h1>
-            <p className="font-body font-light text-sm text-muted-foreground">Tips, inspiration, and behind-the-scenes from our studio</p>
+            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-brand-onyx mb-4">Journal</h1>
+            <p className="font-body text-sm text-muted-foreground">Ideas, prices and planning help for your event</p>
           </ScrollReveal>
         </div>
       </section>
@@ -30,13 +30,13 @@ const BlogPage = () => {
             {blogPosts.map((post) => (
               <ScrollReveal key={post.id}>
                 <Link to={`/blog/${post.slug}`} className="block group">
-                  <div className={`hover:-translate-y-1 transition-transform duration-300 ${post.borderClass || ""}`}>
-                    <div className={`aspect-[4/3] ${post.color}`} />
+                  <div className="hover:-translate-y-1 transition-transform duration-300">
+                    <img src={post.image} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
                     <div className="pt-4">
-                      <p className="font-body text-[10px] uppercase tracking-[3px] text-brand-champagne mb-2">{post.category}</p>
-                      <h2 className="font-heading text-xl tracking-[1px] text-brand-onyx mb-2 group-hover:text-brand-champagne transition-colors">{post.title}</h2>
-                      <p className="font-body font-light text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-3">{post.excerpt}</p>
-                      <span className="font-body text-[11px] uppercase tracking-[2px] text-brand-champagne group-hover:text-brand-onyx transition-colors">Read More</span>
+                      <p className="font-body text-sm text-brand-bronze mb-2">{post.category}</p>
+                      <h2 className="font-heading text-2xl text-brand-onyx mb-2 group-hover:text-brand-bronze transition-colors">{post.title}</h2>
+                      <p className="font-body text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-3">{post.excerpt}</p>
+                      <span className="font-body text-sm underline underline-offset-4 text-brand-bronze group-hover:text-brand-onyx transition-colors">Read more</span>
                     </div>
                   </div>
                 </Link>

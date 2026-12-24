@@ -1,18 +1,33 @@
+import { Link } from "react-router-dom";
 import { CircleMonogram } from "./Logo";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/data/site";
+
+const links = [
+  { label: "Services", href: "/services" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "About", href: "/about" },
+  { label: "Journal", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+];
 
 const Footer = () => (
-  <footer className="bg-brand-onyx py-20 px-6">
-    <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-6">
+  <footer className="bg-brand-onyx py-16 md:py-20 px-6">
+    <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-8">
       <CircleMonogram className="w-16 h-16" fill="#FFFFFF" />
-      <p className="font-heading text-white text-lg tracking-[6px] uppercase">ARCH & PETAL CO.</p>
-      <div className="w-16 h-px bg-white/20 mx-auto" />
-      <div className="flex flex-col gap-2 text-white/60 font-body text-[12px] tracking-[1px]">
-        <a href="mailto:hello@archandpetal.com" className="hover:text-white/80 transition-colors">hello@archandpetal.com</a>
-        <a href="https://instagram.com/archandpetal" target="_blank" rel="noopener noreferrer" className="hover:text-white/80 transition-colors">@archandpetal</a>
-      </div>
-      <div className="mt-4 flex flex-col gap-1 text-white/40 font-body text-[10px] tracking-[2px] uppercase">
-        <span>Bay Area & Sacramento</span>
-        <span>© 2026 Arch & Petal Co. All rights reserved.</span>
+      <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-8 gap-y-3">
+        {links.map((l) => (
+          <Link key={l.href} to={l.href} className="font-body text-[12px] uppercase tracking-[2px] text-white/75 hover:text-white transition-colors">
+            {l.label}
+          </Link>
+        ))}
+      </nav>
+      <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="font-body text-sm text-white/75 hover:text-white transition-colors underline underline-offset-4 decoration-white/30">
+        {INSTAGRAM_HANDLE} on Instagram
+      </a>
+      <div className="flex flex-col gap-1 text-white/60 font-body text-[12px] tracking-[1px]">
+        <span>Serving the Bay Area & Sacramento</span>
+        <span>© {new Date().getFullYear()} Arch & Petal Co. All rights reserved.</span>
       </div>
     </div>
   </footer>

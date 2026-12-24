@@ -1,81 +1,27 @@
-import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { TaglineWordmark } from "@/components/Logo";
 import ScrollReveal from "@/components/ScrollReveal";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
-import heroImg from "@/assets/hero.jpg";
-import flowerWallImg from "@/assets/flower-wall.jpg";
-import floralArchImg from "@/assets/floral-arch.jpg";
-import balloonImg from "@/assets/balloon-backdrop.jpg";
-import drapedImg from "@/assets/draped-backdrop.jpg";
-import stylingImg from "@/assets/event-styling.jpg";
-import fullDesignImg from "@/assets/full-design.jpg";
+import { BOOKING_LINE, INSTAGRAM_URL, SITE_URL, packages, services, steps } from "@/data/site";
+import { testimonials } from "@/data/testimonials";
+import archImg from "@/assets/service-floral-arch.jpg";
+import balloonImg from "@/assets/service-balloon.jpg";
+import wideImg from "@/assets/hero.jpg";
 
-const services = [
-  { name: "Flower Walls", desc: "Lush, statement-making flower walls designed to transform any space into a botanical wonderland.", img: flowerWallImg },
-  { name: "Floral Arches", desc: "Stunning arched installations that frame your most important moments with natural beauty.", img: floralArchImg },
-  { name: "Balloon Backdrops", desc: "Modern, sculptural balloon installations crafted with an elevated aesthetic.", img: balloonImg },
-  { name: "Draped Backdrops", desc: "Flowing fabric installations that add softness, movement, and romance to any event.", img: drapedImg },
-  { name: "Custom Event Styling", desc: "Bespoke styling packages tailored to your unique vision and celebration.", img: stylingImg },
-  { name: "Full Event Design", desc: "Comprehensive design direction from concept to installation for a cohesive experience.", img: fullDesignImg },
-];
-
-const testimonials = [
-  {
-    quote: "I cannot say enough good things about working with Jasmine. We booked the balloon arch and flower wall for my sister's baby shower in Walnut Creek and the setup was absolutely breathtaking. She arrived early, had everything installed in under an hour, and the photos came out unreal. Every single guest was asking for her information.",
-    name: "Maria L.",
-    event: "Baby Shower, Walnut Creek",
-  },
-  {
-    quote: "We went back and forth between DIY and hiring a professional for our daughter's first birthday. So glad we chose Arch & Petal. The organic balloon garland on the arch with the custom blush and sage color palette was exactly what I had in my head but could never have pulled off myself. Worth every penny.",
-    name: "Priya K.",
-    event: "Birthday Party, Elk Grove",
-  },
-  {
-    quote: "Jasmine styled our bridal shower at a friend's home in Oakland and made a small backyard feel like a high-end venue. The draped backdrop behind the gift table was stunning. She was responsive, professional, and genuinely cared about making everything perfect. Already planning to hire her for the wedding.",
-    name: "Nicole T.",
-    event: "Bridal Shower, Oakland",
-  },
-  {
-    quote: "We used Arch & Petal for a product launch event in downtown Sacramento and the flower wall was the star of the show. Every attendee took photos in front of it, which meant our brand was all over social media for days afterward. The ROI on that single backdrop was incredible.",
-    name: "Daniel R.",
-    event: "Brand Activation, Sacramento",
-  },
-  {
-    quote: "From the first DM to the final breakdown, the entire experience was seamless. I sent Jasmine a Pinterest board with my vision and she came back with a color palette and design plan that was even better than what I imagined. The arch at our proposal spot in Golden Gate Park was magazine-worthy. She genuinely has an eye for this.",
-    name: "Amanda C.",
-    event: "Proposal, San Francisco",
-  },
+const promises = [
+  { title: "Set up for you", desc: "Delivery, setup and breakdown come with every package." },
+  { title: "Made to match", desc: "A color palette built around your event, not a stock kit." },
+  { title: "Silk that lasts", desc: "Premium silk florals that stay perfect from first photo to last dance." },
 ];
 
 const Index = () => {
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
-  const [fade, setFade] = useState(true);
-
   useSEO({
-    title: "Arch & Petal Co. | Boutique Event Styling | Bay Area & Sacramento",
-    description: "Premium flower walls, floral arches, balloon backdrops, and custom event styling for the Bay Area and Sacramento. Now booking 2026 events.",
+    title: "Arch & Petal Co. | Flower Walls, Arches & Balloon Backdrops | Bay Area & Sacramento",
+    description:
+      "Flower walls, floral arches and balloon backdrops, delivered and set up for you in the Bay Area and Sacramento. Packages from $600. Now booking 2027 events.",
   });
-
-  const goTo = useCallback((index: number) => {
-    setFade(false);
-    setTimeout(() => {
-      setCurrentTestimonial(index);
-      setFade(true);
-    }, 300);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      goTo((currentTestimonial + 1) % testimonials.length);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, [currentTestimonial, goTo]);
-
-  const t = testimonials[currentTestimonial];
 
   return (
     <div className="min-h-screen">
@@ -85,123 +31,191 @@ const Index = () => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
-            "name": "Arch & Petal Co.",
-            "description": "Boutique event styling company specializing in flower walls, floral arches, balloon backdrops, and custom event design.",
-            "url": "https://www.archandpetal.com",
-            "email": "hello@archandpetal.com",
-            "address": { "@type": "PostalAddress", "addressLocality": "San Francisco", "addressRegion": "CA", "addressCountry": "US" },
-            "areaServed": [
-              { "@type": "City", "name": "San Francisco" },
-              { "@type": "City", "name": "Sacramento" },
-              { "@type": "City", "name": "Oakland" },
-              { "@type": "City", "name": "San Jose" },
-            ],
-            "priceRange": "$$",
-            "openingHours": "Mo-Su 09:00-18:00",
-            "sameAs": ["https://www.instagram.com/archandpetal"],
-            "image": "https://www.archandpetal.com/og-image.jpg",
+            name: "Arch & Petal Co.",
+            description:
+              "Boutique event styling company specializing in flower walls, floral arches, balloon backdrops, and custom event design.",
+            url: SITE_URL,
+            address: { "@type": "PostalAddress", addressLocality: "San Francisco", addressRegion: "CA", addressCountry: "US" },
+            areaServed: ["San Francisco", "Sacramento", "Oakland", "San Jose"].map((name) => ({ "@type": "City", name })),
+            priceRange: "$$",
+            sameAs: [INSTAGRAM_URL],
+            image: `${SITE_URL}/og-image.jpg`,
           }),
         }}
       />
       <Navbar />
 
-      {/* Hero */}
-      <section className="bg-brand-warm-white pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <ScrollReveal>
-            <TaglineWordmark className="w-full max-w-md mx-auto mb-12" />
-          </ScrollReveal>
-          <ScrollReveal>
-            <img
-              src={heroImg}
-              alt="Luxurious white and blush flower wall installation at an elegant event"
-              width={1920}
-              height={1080}
-              className="w-full max-w-3xl mx-auto object-cover"
-            />
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Services Overview */}
-      <section className="bg-white py-20 md:py-28 px-6">
-        <div className="max-w-6xl mx-auto">
-          <ScrollReveal>
-            <h2 className="font-heading text-[13px] md:text-[14px] font-light uppercase tracking-[6px] text-muted-foreground text-center mb-16">
-              What We Create
-            </h2>
-          </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            {services.map((s) => (
-              <ScrollReveal key={s.name}>
-                <div className="group cursor-pointer border border-transparent hover:border-brand-champagne transition-all duration-500">
-                  <div className="aspect-[4/3] overflow-hidden">
-                    <img
-                      src={s.img}
-                      alt={s.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-heading text-xl md:text-2xl tracking-[2px] text-brand-onyx mb-2">{s.name}</h3>
-                    <p className="font-body font-light text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="bg-brand-ivory py-20 md:py-28 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <ScrollReveal>
-            <div className="min-h-[280px] md:min-h-[220px] flex flex-col items-center justify-center">
-              <div
-                className={`transition-opacity duration-300 ${fade ? "opacity-100" : "opacity-0"}`}
-              >
-                <p className="font-heading italic text-xl md:text-2xl lg:text-3xl text-brand-onyx leading-relaxed mb-6">
-                  "{t.quote}"
-                </p>
-                <p className="font-body font-light text-[11px] uppercase tracking-[3px] text-muted-foreground">
-                  — {t.name}, {t.event}
-                </p>
+      <main>
+        {/* Hero */}
+        <section className="bg-brand-warm-white pt-28 pb-16 md:pt-36 md:pb-24 px-6 overflow-hidden">
+          <div className="max-w-6xl mx-auto grid md:grid-cols-[1.1fr_0.9fr] gap-12 md:gap-16 items-center">
+            <div className="text-center md:text-left">
+              <p className="font-body text-[12px] uppercase tracking-[3px] text-brand-bronze mb-5">Bay Area & Sacramento</p>
+              <h1 className="font-heading font-normal text-[2.6rem] leading-[1.08] sm:text-5xl lg:text-[4.1rem] text-brand-onyx text-balance">
+                Flower walls, arches and balloon backdrops, set up for you.
+              </h1>
+              <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed mt-6 max-w-md mx-auto md:mx-0">
+                Packages from $600, with delivery, setup and breakdown. You show up and enjoy the party.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 mt-9 justify-center md:justify-start">
+                <Button asChild size="lg">
+                  <Link to="/contact">Get a quote</Link>
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <Link to="/pricing">See pricing</Link>
+                </Button>
               </div>
             </div>
-            <div className="flex justify-center gap-2 mt-8">
-              {testimonials.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => goTo(i)}
-                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                    i === currentTestimonial ? "bg-brand-champagne w-6" : "bg-brand-beige hover:bg-brand-taupe"
-                  }`}
-                  aria-label={`Go to testimonial ${i + 1}`}
+            <div className="relative mx-auto w-full max-w-[380px] md:max-w-none">
+              <div className="aspect-[4/5] overflow-hidden rounded-t-full">
+                <img
+                  src={archImg}
+                  alt="Round arch covered in ivory and blush roses over a garden aisle"
+                  width={1024}
+                  height={1024}
+                  fetchPriority="high"
+                  className="w-full h-full object-cover"
                 />
+              </div>
+              <div className="absolute -bottom-6 -left-4 md:-left-12 w-[38%] aspect-[4/5] overflow-hidden rounded-t-full border-[6px] border-brand-warm-white">
+                <img src={balloonImg} alt="Cream and tan balloon garland arch" width={1024} height={1024} className="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* What comes with it */}
+        <section className="bg-white px-6 py-14 md:py-16 border-b border-brand-beige/60">
+          <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 md:gap-12">
+            {promises.map((p) => (
+              <div key={p.title} className="text-center md:text-left">
+                <h2 className="font-heading text-2xl text-brand-onyx mb-2">{p.title}</h2>
+                <p className="font-body text-[15px] text-muted-foreground leading-relaxed">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Services */}
+        <section className="bg-white py-20 md:py-28 px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-14">
+              <h2 className="font-heading text-4xl md:text-5xl text-brand-onyx">What we create</h2>
+              <p className="font-body text-base text-muted-foreground mt-4">Every starting price, right up front.</p>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+              {services.map((s) => (
+                <ScrollReveal key={s.slug}>
+                  <Link to={`/services#${s.slug}`} className="group block">
+                    <div className="aspect-[4/3] overflow-hidden">
+                      <img
+                        src={s.img}
+                        alt={`${s.name} example`}
+                        loading="lazy"
+                        width={1280}
+                        height={960}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </div>
+                    <div className="flex items-baseline justify-between gap-4 mt-5">
+                      <h3 className="font-heading text-2xl text-brand-onyx group-hover:text-brand-bronze transition-colors">{s.name}</h3>
+                      <p className="font-body text-sm text-brand-bronze whitespace-nowrap">from {s.price}</p>
+                    </div>
+                    <p className="font-body text-[15px] text-muted-foreground leading-relaxed mt-2">{s.short}</p>
+                  </Link>
+                </ScrollReveal>
               ))}
             </div>
-          </ScrollReveal>
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* CTA */}
-      <section className="bg-brand-warm-white py-20 md:py-28 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <ScrollReveal>
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-brand-onyx mb-4">
-              Let's Create Something Beautiful
-            </h2>
-            <p className="font-body font-light text-sm md:text-base text-muted-foreground mb-10">
-              Now booking for 2026 events in the Bay Area and Sacramento
-            </p>
-            <Link to="/contact">
-              <Button size="lg">Get a Quote</Button>
-            </Link>
-          </ScrollReveal>
-        </div>
-      </section>
+        {/* Packages */}
+        <section className="bg-brand-ivory py-20 md:py-28 px-6">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-14">
+              <h2 className="font-heading text-4xl md:text-5xl text-brand-onyx">Three ways to start</h2>
+              <p className="font-body text-base text-muted-foreground mt-4">Each one can be adjusted to your colors, venue and guest count.</p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              {packages.map((p) => (
+                <Link
+                  key={p.name}
+                  to="/pricing#packages"
+                  className={`group block bg-white p-8 text-center border transition-colors hover:border-brand-bronze ${p.popular ? "border-brand-bronze" : "border-brand-beige"}`}
+                >
+                  <h3 className="font-heading text-3xl text-brand-onyx">{p.name}</h3>
+                  <p className="font-body text-[15px] text-muted-foreground mt-2">{p.best}</p>
+                  <p className="font-heading text-5xl text-brand-onyx mt-6">{p.price}</p>
+                  <p className="font-body text-sm text-muted-foreground mt-1">starting price</p>
+                  <p className="font-body text-sm text-brand-bronze underline underline-offset-4 mt-6">See what is included</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section className="bg-white py-20 md:py-28 px-6">
+          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+            <ScrollReveal>
+              <div className="aspect-[4/3] md:aspect-[4/5] overflow-hidden">
+                <img
+                  src={wideImg}
+                  alt="White and blush flower wall in a bright event space"
+                  loading="lazy"
+                  width={1600}
+                  height={1067}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </ScrollReveal>
+            <div>
+              <h2 className="font-heading text-4xl md:text-5xl text-brand-onyx mb-10">How it works</h2>
+              <ol className="space-y-8">
+                {steps.map((s, i) => (
+                  <li key={s.num} className="grid grid-cols-[2.5rem_1fr] gap-4">
+                    <span aria-hidden className="font-heading text-3xl leading-none text-brand-bronze">{i + 1}</span>
+                    <div>
+                      <h3 className="font-heading text-2xl leading-none text-brand-onyx mb-2">{s.title}</h3>
+                      <p className="font-body text-[15px] text-muted-foreground leading-relaxed">{s.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* Client words, shown only when there are confirmed ones */}
+        {testimonials.length > 0 && (
+          <section className="bg-brand-ivory py-20 md:py-28 px-6">
+            <div className="max-w-6xl mx-auto">
+              <h2 className="font-heading text-4xl md:text-5xl text-brand-onyx text-center mb-14">From our clients</h2>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {testimonials.map((t) => (
+                  <figure key={t.name + t.event} className="bg-white border border-brand-beige p-8">
+                    <blockquote className="font-body text-[15px] text-brand-onyx leading-relaxed">"{t.quote}"</blockquote>
+                    <figcaption className="font-body text-sm text-muted-foreground mt-5">
+                      {t.name}, {t.event}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* CTA */}
+        <section className="bg-brand-warm-white py-20 md:py-28 px-6">
+          <div className="max-w-2xl mx-auto text-center">
+            <h2 className="font-heading text-4xl md:text-5xl text-brand-onyx mb-4 text-balance">Tell us about your event</h2>
+            <p className="font-body text-base text-muted-foreground mb-9">{BOOKING_LINE}.</p>
+            <Button asChild size="lg">
+              <Link to="/contact">Get a quote</Link>
+            </Button>
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </div>

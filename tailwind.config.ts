@@ -66,6 +66,7 @@ export default {
           blush: "#E8C4C4",
           "dusty-rose": "#C4A4A4",
           champagne: "#C9B99A",
+          bronze: "#7D6239",
           taupe: "#B8A99A",
           sage: "#B5BFA8",
           ivory: "#FAF7F2",

@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
+import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
 import flowerWallImg from "@/assets/flower-wall.jpg";
 import floralArchImg from "@/assets/floral-arch.jpg";
@@ -20,7 +22,6 @@ import gBackdrop2 from "@/assets/gallery-backdrop-2.jpg";
 import gBackdrop3 from "@/assets/gallery-backdrop-3.jpg";
 import gEvent1 from "@/assets/gallery-event-1.jpg";
 import gEvent2 from "@/assets/gallery-event-2.jpg";
-import gEvent3 from "@/assets/gallery-event-3.jpg";
 
 const categories = ["All", "Flower Walls", "Arches", "Backdrops", "Events"];
 
@@ -42,7 +43,6 @@ const galleryItems = [
   { id: 15, category: "Events", img: fullDesignImg, label: "Grand Reception Design" },
   { id: 16, category: "Events", img: gEvent1, label: "Intimate Bridal Celebration" },
   { id: 17, category: "Events", img: gEvent2, label: "First Birthday Setup" },
-  { id: 18, category: "Events", img: gEvent3, label: "Brand Activation Wall" },
 ];
 
 const aspectRatios = ["3/4", "4/3", "1/1", "4/5", "3/4", "1/1", "4/3", "3/4", "1/1", "4/5", "3/4", "4/3", "1/1", "3/4", "4/3", "4/5", "1/1", "3/4"];
@@ -52,8 +52,15 @@ const GalleryPage = () => {
   const [lightbox, setLightbox] = useState<number | null>(null);
   useSEO({
     title: "Gallery | Arch & Petal Co.",
-    description: "Browse our portfolio of flower walls, floral arches, balloon backdrops, and styled events across the San Francisco Bay Area and Sacramento.",
+    description: "Flower wall, floral arch, balloon backdrop and event styling looks we can create across the San Francisco Bay Area and Sacramento.",
   });
+
+  useEffect(() => {
+    if (lightbox === null) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setLightbox(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightbox]);
 
   const filtered = filter === "All" ? galleryItems : galleryItems.filter((g) => g.category === filter);
   return (
@@ -63,8 +70,8 @@ const GalleryPage = () => {
       <section className="bg-brand-warm-white pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <ScrollReveal>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-brand-onyx tracking-[4px] mb-4">Gallery</h1>
-            <p className="font-body font-light text-sm text-muted-foreground">A glimpse into our recent work</p>
+            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-brand-onyx mb-4">Gallery</h1>
+            <p className="font-body text-base text-muted-foreground">Looks we can create for you</p>
           </ScrollReveal>
         </div>
       </section>
@@ -76,9 +83,10 @@ const GalleryPage = () => {
               <button
                 key={c}
                 onClick={() => setFilter(c)}
-                className={`font-body text-[11px] uppercase tracking-[2px] px-4 py-2 transition-all duration-300 border ${
+                aria-pressed={filter === c}
+                className={`font-body text-sm px-4 py-2.5 transition-all duration-300 border ${
                   filter === c
-                    ? "border-brand-champagne text-brand-champagne"
+                    ? "border-brand-bronze text-brand-bronze"
                     : "border-transparent text-muted-foreground hover:text-brand-onyx"
                 }`}
               >
@@ -90,8 +98,10 @@ const GalleryPage = () => {
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
             {filtered.map((item) => (
               <ScrollReveal key={item.id}>
-                <div
-                  className="relative group cursor-pointer break-inside-avoid overflow-hidden"
+                <button
+                  type="button"
+                  aria-label={`View larger: ${item.label}`}
+                  className="relative group block w-full text-left cursor-pointer break-inside-avoid overflow-hidden"
                   onClick={() => setLightbox(item.id)}
                 >
                   <div
@@ -106,13 +116,21 @@ const GalleryPage = () => {
                     />
                   </div>
                   <div className="absolute inset-0 bg-brand-onyx/0 group-hover:bg-brand-onyx/30 transition-all duration-500 flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100">
-                    <span className="font-body text-[10px] uppercase tracking-[3px] text-white">{item.category}</span>
+                    <span className="font-body text-sm text-white">{item.label}</span>
                   </div>
-                </div>
+                </button>
               </ScrollReveal>
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="bg-brand-warm-white py-20 px-6 text-center">
+        <h2 className="font-heading text-4xl text-brand-onyx mb-4">See something close to yours?</h2>
+        <p className="font-body text-base text-muted-foreground mb-8">Tell us which look you like and we will price it in your colors.</p>
+        <Button asChild size="lg">
+          <Link to="/contact">Get a quote</Link>
+        </Button>
       </section>
 
       {lightbox !== null && (
@@ -120,7 +138,7 @@ const GalleryPage = () => {
           className="fixed inset-0 z-50 bg-brand-onyx/80 flex items-center justify-center p-6 cursor-pointer"
           onClick={() => setLightbox(null)}
         >
-          <div className="max-w-3xl w-full" onClick={(e) => e.stopPropagation()}>
+          <div role="dialog" aria-modal="true" aria-label="Larger photo" className="max-w-3xl w-full" onClick={(e) => e.stopPropagation()}>
             {(() => {
               const item = galleryItems.find((g) => g.id === lightbox);
               if (!item) return null;
@@ -129,8 +147,9 @@ const GalleryPage = () => {
               );
             })()}
             <button
+              autoFocus
               onClick={() => setLightbox(null)}
-              className="mt-4 mx-auto block font-body text-[11px] uppercase tracking-[3px] text-white/60 hover:text-white transition-colors"
+              className="mt-4 mx-auto block font-body text-sm px-4 py-2 text-white/85 hover:text-white transition-colors"
             >
               Close
             </button>

@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { useSEO } from "@/hooks/use-seo";
 import { useToast } from "@/hooks/use-toast";
-import { Toaster } from "@/components/ui/toaster";
 import { Eye, EyeOff } from "lucide-react";
 
 const AdminLogin = () => {
@@ -13,6 +13,7 @@ const AdminLogin = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
+  useSEO({ title: "Admin | Arch & Petal Co.", description: "Admin", noindex: true });
 
   useEffect(() => {
     const checkSession = async () => {
@@ -55,15 +56,14 @@ const AdminLogin = () => {
   };
 
   const inputClass =
-    "w-full bg-transparent border-b border-brand-beige font-body font-light text-sm text-brand-onyx placeholder:text-brand-taupe/50 py-3 px-0 focus:outline-none focus:border-brand-champagne transition-colors";
+    "w-full bg-transparent border-b border-brand-beige font-body text-sm text-brand-onyx placeholder:text-muted-foreground py-3 px-0 focus:outline-none focus:border-brand-champagne transition-colors";
 
   return (
     <div className="min-h-screen bg-brand-ivory flex items-center justify-center px-6">
-      <Toaster />
       <div className="w-full max-w-sm">
         <div className="text-center mb-12">
           <h1 className="font-heading text-3xl text-brand-onyx tracking-[4px]">ADMIN</h1>
-          <p className="font-body font-light text-xs text-brand-taupe mt-2 tracking-[2px] uppercase">
+          <p className="font-body text-xs text-muted-foreground mt-2 tracking-[2px] uppercase">
             Arch & Petal Co.
           </p>
         </div>
@@ -88,7 +88,7 @@ const AdminLogin = () => {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-0 top-1/2 -translate-y-1/2 text-brand-taupe/60 hover:text-brand-onyx transition-colors"
+              className="absolute right-0 top-1/2 -translate-y-1/2 text-muted-foreground/60 hover:text-brand-onyx transition-colors"
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -100,7 +100,7 @@ const AdminLogin = () => {
         <div className="text-center mt-6">
           <Link
             to="/admin/forgot-password"
-            className="font-body text-xs text-brand-taupe hover:text-brand-champagne transition-colors tracking-[1px] uppercase"
+            className="font-body text-xs text-muted-foreground hover:text-brand-bronze transition-colors tracking-[1px] uppercase"
           >
             Forgot Password?
           </Link>

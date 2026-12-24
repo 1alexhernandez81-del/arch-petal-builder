@@ -1,5 +1,5 @@
 export const PrimaryWordmark = ({ className = "", fill = "#1A1A1A" }: { className?: string; fill?: string }) => (
-  <svg viewBox="0 0 600 80" xmlns="http://www.w3.org/2000/svg" className={className}>
+  <svg viewBox="85 12 430 66" xmlns="http://www.w3.org/2000/svg" className={className}>
     <text x="300" y="48" textAnchor="middle" fontFamily="'Cormorant Garamond', Georgia, serif" fontSize="44" fontWeight="400" letterSpacing="8" fill={fill}>ARCH  &amp;  PETAL</text>
     <text x="300" y="74" textAnchor="middle" fontFamily="'Cormorant Garamond', Georgia, serif" fontSize="15" fontWeight="300" letterSpacing="12" fill={fill}>CO.</text>
   </svg>

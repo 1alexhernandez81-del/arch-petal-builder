@@ -1,22 +1,23 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
+import { useSEO } from "@/hooks/use-seo";
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
+  useSEO({ title: "Page not found | Arch & Petal Co.", description: "This page is not here.", noindex: true });
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
-      </div>
+    <div className="min-h-screen bg-brand-warm-white">
+      <Navbar />
+      <main className="pt-44 pb-32 px-6 text-center">
+        <h1 className="font-heading text-5xl text-brand-onyx mb-4">We could not find that page</h1>
+        <p className="font-body text-base text-muted-foreground mb-8">It may have moved. The homepage is a good place to start.</p>
+        <Button asChild size="lg">
+          <Link to="/">Go to the homepage</Link>
+        </Button>
+      </main>
+      <Footer />
     </div>
   );
 };

@@ -4,51 +4,7 @@ import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
-import flowerWallImg from "@/assets/flower-wall.jpg";
-import floralArchImg from "@/assets/floral-arch.jpg";
-import balloonImg from "@/assets/balloon-backdrop.jpg";
-import drapedImg from "@/assets/draped-backdrop.jpg";
-import stylingImg from "@/assets/event-styling.jpg";
-import fullDesignImg from "@/assets/full-design.jpg";
-
-const services = [
-  {
-    name: "Flower Walls",
-    desc: "Our signature flower walls are meticulously crafted to create a breathtaking focal point for any event. From lush romantic blooms to modern minimalist arrangements, each wall is designed to complement your event's aesthetic perfectly. We work with premium silk and preserved florals to ensure every petal looks flawless throughout your celebration.",
-    img: flowerWallImg,
-    price: "$500",
-  },
-  {
-    name: "Floral Arches",
-    desc: "Frame your most meaningful moments with one of our stunning floral arch installations. Whether it's a wedding ceremony, proposal backdrop, or event entrance, our arches combine structural elegance with botanical artistry. Available in half-moon, circular, triangular, and custom shapes to match your vision.",
-    img: floralArchImg,
-    price: "$450",
-  },
-  {
-    name: "Balloon Backdrops",
-    desc: "Elevated balloon artistry that goes far beyond the ordinary. Our sculptural balloon installations feature organic compositions, color-matched palettes, and modern design sensibility. Perfect for birthdays, baby showers, brand activations, and milestone celebrations that deserve a showstopping backdrop.",
-    img: balloonImg,
-    price: "$400",
-  },
-  {
-    name: "Draped Backdrops",
-    desc: "Flowing fabric installations that add romance, depth, and movement to any space. Our draped backdrops use premium fabrics in custom colors, layered with greenery, florals, or lighting to create an ethereal atmosphere. Ideal for ceremonies, sweetheart tables, and photo opportunities.",
-    img: drapedImg,
-    price: "$450",
-  },
-  {
-    name: "Custom Event Styling",
-    desc: "Every celebration is unique, and our custom styling packages are designed to bring your personal vision to life. From concept development to on-site installation, we handle every detail — centerpieces, signage, welcome areas, dessert displays, and more — ensuring a cohesive and elevated look throughout.",
-    img: stylingImg,
-    price: "$1,000",
-  },
-  {
-    name: "Full Event Design",
-    desc: "Our comprehensive event design service covers everything from the initial creative direction to full day-of installation and styling. We collaborate closely with you and your vendors to create a seamless, magazine-worthy experience that reflects your story and style from first glance to last dance.",
-    img: fullDesignImg,
-    price: "$2,000",
-  },
-];
+import { services } from "@/data/site";
 
 const ServicesPage = () => {
   useSEO({
@@ -63,28 +19,28 @@ const ServicesPage = () => {
       <section className="bg-brand-warm-white pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <ScrollReveal>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-brand-onyx tracking-[4px] mb-4">Our Services</h1>
-            <p className="font-body font-light text-sm text-muted-foreground">Crafted with intention. Designed to inspire.</p>
+            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-brand-onyx mb-4">Our services</h1>
+            <p className="font-body text-sm text-muted-foreground">What each piece is, and where the price starts.</p>
           </ScrollReveal>
         </div>
       </section>
 
       {services.map((s, i) => (
-        <section key={s.name} className={`${i % 2 === 0 ? "bg-white" : "bg-brand-ivory"} py-20 md:py-28 px-6`}>
+        <section key={s.slug} id={s.slug} className={`scroll-mt-20 ${i % 2 === 0 ? "bg-white" : "bg-brand-ivory"} py-16 md:py-24 px-6`}>
           <div className={`max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center ${i % 2 !== 0 ? "md:[direction:rtl]" : ""}`}>
             <ScrollReveal className={i % 2 !== 0 ? "md:[direction:ltr]" : ""}>
-              <div className="aspect-[3/4] overflow-hidden">
+              <div className="aspect-[4/3] md:aspect-[4/5] overflow-hidden">
                 <img src={s.img} alt={`${s.name} installation`} loading="lazy" className="w-full h-full object-cover" />
               </div>
             </ScrollReveal>
             <ScrollReveal className={i % 2 !== 0 ? "md:[direction:ltr]" : ""}>
               <div>
-                <h2 className="font-heading text-2xl md:text-3xl text-brand-onyx tracking-[3px] mb-6">{s.name}</h2>
-                <p className="font-body font-light text-sm text-muted-foreground leading-[1.8] mb-8">{s.desc}</p>
-                <p className="font-body text-[11px] uppercase tracking-[3px] text-brand-champagne mb-8">Starting at {s.price}</p>
-                <Link to="/contact">
-                  <Button variant="outline" size="sm">Inquire</Button>
-                </Link>
+                <h2 className="font-heading text-3xl md:text-4xl text-brand-onyx mb-5">{s.name}</h2>
+                <p className="font-body text-base text-muted-foreground leading-[1.75] mb-6">{s.desc}</p>
+                <p className="font-body text-lg text-brand-bronze mb-8">Starting at {s.price}</p>
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/contact">Get a quote</Link>
+                </Button>
               </div>
             </ScrollReveal>
           </div>
@@ -94,11 +50,11 @@ const ServicesPage = () => {
       <section className="bg-brand-warm-white py-20 md:py-28 px-6">
         <div className="max-w-3xl mx-auto text-center">
           <ScrollReveal>
-            <h2 className="font-heading text-3xl md:text-4xl text-brand-onyx mb-4">Ready to Get Started?</h2>
-            <p className="font-body font-light text-sm text-muted-foreground mb-10">Let's design something unforgettable together.</p>
-            <Link to="/contact">
-              <Button size="lg">Book a Consultation</Button>
-            </Link>
+            <h2 className="font-heading text-3xl md:text-4xl text-brand-onyx mb-4">Not sure which one you need?</h2>
+            <p className="font-body text-sm text-muted-foreground mb-10">Tell us about the event and we will suggest a setup and a price.</p>
+            <Button asChild size="lg">
+              <Link to="/contact">Get a quote</Link>
+            </Button>
           </ScrollReveal>
         </div>
       </section>
