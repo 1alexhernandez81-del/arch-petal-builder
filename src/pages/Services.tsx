@@ -10,7 +10,7 @@ import { services } from "@/data/site";
 const ServicesPage = () => {
   useSEO({
     title: "Event Styling Services | Arch & Petal Co.",
-    description: "Flower walls, floral arches, balloon backdrops, draped installations, and full event design. Custom event styling starting at $400 in the Bay Area and Sacramento.",
+    description: "Flower walls, floral arches, balloon backdrops, draped installations, and full event design. Pieces from $450 and packages from $700 in the Bay Area and Sacramento.",
   });
 
   return (

@@ -84,7 +84,7 @@ export const blogPosts: BlogPost[] = [
 <h3>Flower Walls</h3>
 <p>Silk flower wall rentals in the Sacramento area generally start at $500 for a standard 8x8 panel. Custom sizes or premium floral arrangements can push the price higher. Flower walls are one of the best investments for events because they serve as both decor and a photo backdrop.</p>
 <h3>Full Styling Packages</h3>
-<p>Comprehensive event styling packages that include multiple installations, table styling, signage, and design consultation typically range from $1,000 to $2,500 or more. These packages are ideal for weddings, large birthday parties, and brand activations where you want a cohesive, designed look throughout the entire space.</p>
+<p>Comprehensive event styling packages that include multiple installations, table styling, signage, and design consultation typically range from $1,000 to $2,500, and full wedding design often runs $4,000 or more. These packages are ideal for weddings, large birthday parties, and brand activations where you want a cohesive, designed look throughout the entire space.</p>
 
 <h2>Professional Styling vs. DIY</h2>
 <p>Many clients initially consider the DIY route to save money. While DIY can work for simple setups, there are significant advantages to hiring a professional:</p>
@@ -93,7 +93,7 @@ export const blogPosts: BlogPost[] = [
 <p><strong>Stress-free experience:</strong> On the day of your event, the last thing you want to worry about is whether your backdrop is going to hold up. A professional ensures everything is installed safely and looks perfect.</p>
 
 <h2>How Arch & Petal Co. Pricing Works</h2>
-<p>At Arch & Petal Co., our packages start at $600 for the Petite package, which includes one fully styled arch, custom color consultation, delivery, setup, and breakdown. Our Classic package at $1,000 adds an accent piece and design preview, while our Luxe package at $2,000 includes multiple installations and a full design consultation with mood board.</p>
+<p>At Arch & Petal Co., our packages start at $700 for the Petite package, which includes one fully styled arch, a custom sign, custom color consultation, delivery, setup, and breakdown. Our Classic package at $1,200 adds two accent pieces and a design preview, while our Luxe package at $2,200 includes two styled arches, a silk flower wall, and a full design consultation with mood board. Full wedding and event design starts at $4,000.</p>
 <p>Every package is fully customizable. We work with you to match your vision, your venue, and your budget.</p>
 
 <h2>Get a Custom Quote</h2>
@@ -175,7 +175,7 @@ export const blogPosts: BlogPost[] = [
 <p>Silk flower wall rentals in San Francisco typically range from $400 to $600 for a standard 8x8 panel, including delivery and setup. Premium options with custom colors, mixed floral varieties, or larger sizes may cost more. Fresh flower walls start at $2,000 and go up significantly from there.</p>
 
 <h2>How Arch & Petal Co. Handles Flower Wall Rentals</h2>
-<p>At Arch & Petal Co., our silk flower wall rentals start at $500 and include custom color consultation, delivery, professional setup, and same-day breakdown. We serve the entire San Francisco Bay Area and Sacramento region. Every installation is handled by our team. You do not need to do anything except enjoy your event and take beautiful photos. Contact us for a custom quote.</p>`,
+<p>At Arch & Petal Co., our silk flower wall rentals start at $550 and include custom color consultation, delivery, professional setup, and same-day breakdown. We serve the entire San Francisco Bay Area and Sacramento region. Every installation is handled by our team. You do not need to do anything except enjoy your event and take beautiful photos. Contact us for a custom quote.</p>`,
   },
   {
     id: 5,

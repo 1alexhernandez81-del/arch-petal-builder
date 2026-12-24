@@ -30,7 +30,7 @@ export const services: Service[] = [
     short: "Full silk flower walls that turn any room into the photo everyone wants.",
     desc: "Our signature flower walls are meticulously crafted to create a breathtaking focal point for any event. From lush romantic blooms to modern minimalist arrangements, each wall is designed to complement your event's aesthetic perfectly. We work with premium silk and preserved florals to ensure every petal looks flawless throughout your celebration.",
     img: flowerWallImg,
-    price: "$500",
+    price: "$550",
   },
   {
     slug: "floral-arches",
@@ -38,7 +38,7 @@ export const services: Service[] = [
     short: "Arches in silk florals for ceremonies, proposals and entrances.",
     desc: "Frame your most meaningful moments with one of our stunning floral arch installations. Whether it's a wedding ceremony, proposal backdrop, or event entrance, our arches combine structural elegance with botanical artistry. Available in half-moon, circular, triangular, and custom shapes to match your vision.",
     img: floralArchImg,
-    price: "$650",
+    price: "$700",
   },
   {
     slug: "balloon-backdrops",
@@ -46,7 +46,7 @@ export const services: Service[] = [
     short: "Organic balloon garlands and walls, matched to your colors.",
     desc: "Elevated balloon artistry that goes far beyond the ordinary. Our sculptural balloon installations feature organic compositions, color-matched palettes, and modern design sensibility. Perfect for birthdays, baby showers, brand activations, and milestone celebrations that deserve a showstopping backdrop.",
     img: balloonImg,
-    price: "$400",
+    price: "$600",
   },
   {
     slug: "draped-backdrops",
@@ -54,7 +54,7 @@ export const services: Service[] = [
     short: "Soft fabric layers with greenery, florals or lighting.",
     desc: "Flowing fabric installations that add romance, depth, and movement to any space. Our draped backdrops use premium fabrics in custom colors, layered with greenery, florals, or lighting to create an ethereal atmosphere. Ideal for ceremonies, sweetheart tables, and photo opportunities.",
     img: drapedImg,
-    price: "$450",
+    price: "$600",
   },
   {
     slug: "custom-event-styling",
@@ -62,7 +62,7 @@ export const services: Service[] = [
     short: "Signage, welcome areas and accent pieces that match.",
     desc: "Every celebration is unique, and our custom styling packages are designed to bring your personal vision to life. From concept development to on-site installation, we handle every detail, including centerpieces, signage, and welcome areas, for a cohesive and elevated look throughout.",
     img: stylingImg,
-    price: "$1,000",
+    price: "$1,200",
   },
   {
     slug: "full-event-design",
@@ -70,7 +70,7 @@ export const services: Service[] = [
     short: "One design direction from first idea to the last candle.",
     desc: "Our comprehensive event design service covers everything from the initial creative direction to full day-of installation and styling. We collaborate closely with you and your vendors to create a seamless, magazine-worthy experience that reflects your story and style from first glance to last dance.",
     img: fullDesignImg,
-    price: "$2,000",
+    price: "$4,000",
   },
 ];
 
@@ -85,11 +85,12 @@ export interface Package {
 export const packages: Package[] = [
   {
     name: "Petite",
-    price: "$600",
+    price: "$700",
     best: "Intimate gatherings",
     popular: false,
     features: [
       "1 styled arch (draping, balloons, or silk florals)",
+      "Custom welcome or name sign",
       "Custom color palette consultation",
       "Delivery and professional setup",
       "Day-of breakdown and pickup",
@@ -98,12 +99,13 @@ export const packages: Package[] = [
   },
   {
     name: "Classic",
-    price: "$1,000",
+    price: "$1,200",
     best: "Showers and birthdays",
     popular: true,
     features: [
       "1 fully styled arch",
-      "1 accent piece (balloon garland, small backdrop, or table styling)",
+      "2 accent pieces (balloon garlands, a small backdrop, or table styling)",
+      "Custom welcome or name sign",
       "Custom color palette consultation",
       "Design preview before your event",
       "Delivery, professional setup, and breakdown",
@@ -112,16 +114,17 @@ export const packages: Package[] = [
   },
   {
     name: "Luxe",
-    price: "$2,000",
-    best: "Weddings, proposals and brands",
+    price: "$2,200",
+    best: "Larger parties, proposals and brands",
     popular: false,
     features: [
-      "2 styled arches or 1 arch plus full backdrop",
-      "Additional accent pieces and table styling",
+      "2 styled arches plus a silk flower wall",
+      "2 accent pieces (balloon garlands, a small backdrop, or table styling)",
+      "Custom welcome or name sign",
       "Full design consultation with mood board",
       "Design preview and revisions",
       "Delivery, professional setup, and breakdown",
-      "Ideal for weddings, proposals, and brand activations",
+      "Ideal for milestone parties, proposals, and brand activations",
     ],
   },
 ];

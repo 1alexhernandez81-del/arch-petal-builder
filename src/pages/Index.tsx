@@ -26,7 +26,7 @@ const Index = () => {
   useSEO({
     title: "Arch & Petal Co. | Flower Walls, Arches & Balloon Backdrops | Bay Area & Sacramento",
     description:
-      "Flower walls, floral arches and balloon backdrops, delivered and set up for you in the Bay Area and Sacramento. Packages from $600. Now booking 2027 events.",
+      "Flower walls, floral arches and balloon backdrops, delivered and set up for you in the Bay Area and Sacramento. Packages from $700. Now booking 2027 events.",
   });
 
   return (
@@ -61,7 +61,7 @@ const Index = () => {
                 Flower walls, arches and balloon backdrops, set up for you.
               </h1>
               <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed mt-6 max-w-md mx-auto md:mx-0">
-                Packages from $600, with delivery, setup and breakdown. You show up and enjoy the party.
+                Packages from $700, with delivery, setup and breakdown. You show up and enjoy the party.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mt-9 justify-center md:justify-start">
                 <Button asChild size="lg">

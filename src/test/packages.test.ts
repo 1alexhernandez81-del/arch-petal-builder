@@ -9,9 +9,9 @@ describe("packages on the contact form", () => {
   });
 
   it("shows the starting price as the opportunity", () => {
-    expect(opportunity("Petite")).toBe("Petite, from $600");
-    expect(opportunity("Classic")).toBe("Classic, from $1,000");
-    expect(opportunity("Luxe")).toBe("Luxe, from $2,000");
+    expect(opportunity("Petite")).toBe("Petite, from $700");
+    expect(opportunity("Classic")).toBe("Classic, from $1,200");
+    expect(opportunity("Luxe")).toBe("Luxe, from $2,200");
     expect(opportunity(null)).toBe("");
   });
 });

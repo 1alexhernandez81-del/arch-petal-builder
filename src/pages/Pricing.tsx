@@ -13,18 +13,18 @@ import {
 } from "@/components/ui/accordion";
 
 const aLaCarteItems = [
-  { name: "Arch Rental (Bare)", desc: "Structure only. Perfect for clients adding their own florals or decor.", price: "From $250" },
-  { name: "Arch with Draping", desc: "Elegant sheer or fabric draping on your choice of arch. Multiple color options.", price: "From $450" },
-  { name: "Arch with Balloon Garland", desc: "Custom color palette balloon garland styled on arch. Organic or structured.", price: "From $550" },
-  { name: "Arch with Silk Florals", desc: "Premium silk floral arrangements styled on arch. Reusable and photo-perfect.", price: "From $650" },
-  { name: "Flower Wall Backdrop", desc: "8x8 silk flower wall. Stunning photo backdrop for any event.", price: "From $500" },
-  { name: "Balloon Backdrop", desc: "Custom balloon installation as standalone backdrop. A photo-ready focal point for your event.", price: "From $400" },
+  { name: "Arch Rental (Bare)", desc: "Structure only. Perfect for clients adding their own florals or decor.", price: "From $450" },
+  { name: "Arch with Draping", desc: "Elegant sheer or fabric draping on your choice of arch. Multiple color options.", price: "From $600" },
+  { name: "Arch with Balloon Garland", desc: "Custom color palette balloon garland styled on arch. Organic or structured.", price: "From $650" },
+  { name: "Arch with Silk Florals", desc: "Premium silk floral arrangements styled on arch. Reusable and photo-perfect.", price: "From $700" },
+  { name: "Flower Wall Backdrop", desc: "8x8 silk flower wall. Stunning photo backdrop for any event.", price: "From $550" },
+  { name: "Balloon Backdrop", desc: "Custom balloon installation as standalone backdrop. A photo-ready focal point for your event.", price: "From $600" },
 ];
 
 const addOns = [
   { name: "Custom neon sign rental", price: "From $150" },
-  { name: "Balloon garland accent (6-10 ft)", price: "From $250" },
-  { name: "Additional arch styling", price: "From $350" },
+  { name: "Balloon garland accent (6-10 ft)", price: "From $300" },
+  { name: "Additional arch styling", price: "From $450" },
   { name: "Custom signage (welcome sign, seating chart)", price: "From $100" },
   { name: "Extended rental (multi-day)", price: "From $150" },
 ];
@@ -42,7 +42,7 @@ const faqs = [
 const PricingPage = () => {
   useSEO({
     title: "Pricing & Packages | Arch & Petal Co.",
-    description: "Event styling packages starting at $600. Includes delivery, setup, and breakdown. Flower walls, arches, and balloon backdrops for Bay Area and Sacramento events.",
+    description: "Event styling packages starting at $700. Includes delivery, setup, and breakdown. Flower walls, arches, and balloon backdrops for Bay Area and Sacramento events.",
   });
 
   return (
@@ -67,7 +67,7 @@ const PricingPage = () => {
       <div className="max-w-5xl mx-auto">
         <ScrollReveal>
           <h2 className="font-heading text-4xl md:text-5xl text-brand-onyx text-center mb-4">Packages</h2>
-          <p className="font-body text-[15px] text-muted-foreground text-center mb-14">Choose one and we will shape it around your event.</p>
+          <p className="font-body text-[15px] text-muted-foreground text-center mb-14">Choose one and we will shape it around your event. Full wedding and event design starts at $4,000.</p>
         </ScrollReveal>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {packages.map((pkg) => (
