@@ -16,6 +16,8 @@ export type Database = {
     Tables: {
       contact_submissions: {
         Row: {
+          ai_summary: string | null
+          ai_summary_claimed_at: string | null
           created_at: string
           email: string
           event_date: string | null
@@ -23,11 +25,14 @@ export type Database = {
           id: string
           message: string
           name: string
+          package: string | null
           phone: string | null
           status: string
         }
         ComputedFields: never
         Insert: {
+          ai_summary?: string | null
+          ai_summary_claimed_at?: string | null
           created_at?: string
           email: string
           event_date?: string | null
@@ -35,10 +40,13 @@ export type Database = {
           id?: string
           message: string
           name: string
+          package?: string | null
           phone?: string | null
           status?: string
         }
         Update: {
+          ai_summary?: string | null
+          ai_summary_claimed_at?: string | null
           created_at?: string
           email?: string
           event_date?: string | null
@@ -46,6 +54,7 @@ export type Database = {
           id?: string
           message?: string
           name?: string
+          package?: string | null
           phone?: string | null
           status?: string
         }

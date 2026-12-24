@@ -92,7 +92,7 @@ const PricingPage = () => {
                   ))}
                 </ul>
                 <Button asChild variant={pkg.popular ? "default" : "outline"} size="sm" className="w-full">
-                  <Link to={`/contact?service=${encodeURIComponent(`${pkg.name} package`)}`}>Ask about {pkg.name}</Link>
+                  <Link to={`/contact?package=${encodeURIComponent(pkg.name)}`}>Ask about {pkg.name}</Link>
                 </Button>
               </div>
             </ScrollReveal>

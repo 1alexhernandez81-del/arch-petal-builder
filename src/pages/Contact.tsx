@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
 import { buildMessage } from "@/lib/inquiry";
+import { PACKAGE_CHOICES, isPackage } from "@/lib/packages";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/data/site";
 
 const eventTypes = [
@@ -26,9 +27,6 @@ const serviceTypes = [
   "Backdrop Design",
   "Table Centerpieces",
   "Full Event Styling",
-  "Petite package",
-  "Classic package",
-  "Luxe package",
   "Not sure yet",
 ];
 
@@ -38,6 +36,7 @@ const emptyForm = {
   phone: "",
   eventType: "",
   serviceType: "",
+  package: "",
   eventDate: "",
   city: "",
   message: "",
@@ -54,9 +53,11 @@ const todayLocal = () => {
 const ContactPage = () => {
   const [params] = useSearchParams();
   const asked = params.get("service") ?? "";
+  const askedPackage = params.get("package") ?? "";
   const [form, setForm] = useState({
     ...emptyForm,
     serviceType: serviceTypes.includes(asked) ? asked : "",
+    package: isPackage(askedPackage) ? askedPackage : "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
@@ -76,15 +77,24 @@ const ContactPage = () => {
     setStatus("sending");
     try {
       const { supabase } = await loadDatabase();
+      // The ID is made here because visitors cannot read inquiries back after saving.
+      const id = crypto.randomUUID();
       const { error } = await supabase.from("contact_submissions").insert({
+        id,
         name: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim() || null,
         event_type: form.eventType,
         event_date: form.eventDate || null,
+        package: form.package,
         message: buildMessage(form),
       });
       if (error) throw error;
+      // The summary for the portal is written in the background. The inquiry is already saved either way.
+      supabase.functions
+        .invoke("summarize-inquiry", { body: { id } })
+        .then(({ error: summaryError }) => summaryError && console.error("Summary error:", summaryError))
+        .catch((summaryError) => console.error("Summary error:", summaryError));
       setStatus("sent");
       setForm(emptyForm);
     } catch (err) {
@@ -170,6 +180,13 @@ const ContactPage = () => {
                 <select id="c-service" required className={field} value={form.serviceType} onChange={set("serviceType")}>
                   <option value="" disabled>Choose one</option>
                   {serviceTypes.map((t) => (<option key={t} value={t}>{t}</option>))}
+                </select>
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="c-package" className={label}>Package</label>
+                <select id="c-package" required className={field} value={form.package} onChange={set("package")}>
+                  <option value="" disabled>Choose one</option>
+                  {PACKAGE_CHOICES.map((p) => (<option key={p.value} value={p.value}>{p.label}</option>))}
                 </select>
               </div>
               <div>

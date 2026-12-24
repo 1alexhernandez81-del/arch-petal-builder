@@ -87,7 +87,7 @@ export const matches = (i: Inquiry, search: string) => {
   if (!q) return true;
   const digits = q.replace(/\D/g, "");
   return (
-    [i.name, i.email, i.event_type, i.message].some((v) => v.toLowerCase().includes(q)) ||
+    [i.name, i.email, i.event_type, i.message, i.package ?? ""].some((v) => v.toLowerCase().includes(q)) ||
     (digits.length > 2 && (i.phone ?? "").replace(/\D/g, "").includes(digits))
   );
 };
@@ -159,10 +159,10 @@ const cell = (v: string | null) => {
 
 export const toCsv = (rows: Inquiry[]) =>
   [
-    ["Name", "Email", "Phone", "Event", "Event date", "Service", "City", "Status", "Received", "Message"],
+    ["Name", "Email", "Phone", "Event", "Event date", "Package", "Service", "City", "Status", "Received", "Message"],
     ...rows.map((i) => {
       const m = parseMessage(i.message);
-      return [i.name, i.email, i.phone ? formatPhone(i.phone) : "", i.event_type, i.event_date, m.service, m.city, i.status, i.created_at.slice(0, 10), m.text];
+      return [i.name, i.email, i.phone ? formatPhone(i.phone) : "", i.event_type, i.event_date, i.package, m.service, m.city, i.status, i.created_at.slice(0, 10), m.text];
     }),
   ]
     .map((r) => r.map(cell).join(","))

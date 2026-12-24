@@ -135,7 +135,7 @@ const AdminDashboard = () => {
 
           <div className={`${selected ? "block" : "hidden lg:block"} lg:overflow-y-auto`}>
             {selected && userId ? (
-              <InquiryDetail key={selected.id} inquiry={selected} sameDay={sameDay} userId={userId} onBack={() => show("inquiries")} onOpen={open} onStatus={setStatus} />
+              <InquiryDetail key={selected.id} inquiry={selected} sameDay={sameDay} userId={userId} onBack={() => show("inquiries")} onOpen={open} onStatus={setStatus} onSummarized={reload} />
             ) : (
               <p className="font-body text-base text-muted-foreground px-8 py-24 text-center">Choose someone from the list to read their message and write back.</p>
             )}

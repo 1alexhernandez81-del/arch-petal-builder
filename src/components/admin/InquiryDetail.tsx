@@ -12,6 +12,8 @@ import {
   type Inquiry,
   type Status,
 } from "@/lib/inquiry";
+import { supabase } from "@/integrations/supabase/client";
+import { opportunity } from "@/lib/packages";
 import Notes from "./Notes";
 import ReplyBox from "./ReplyBox";
 
@@ -22,20 +24,41 @@ interface Props {
   onBack: () => void;
   onOpen: (id: string) => void;
   onStatus: (id: string, status: Status) => Promise<boolean>;
+  /** Called once a missing summary has been written, so the list can load it. */
+  onSummarized: () => Promise<void> | void;
 }
+
+/** Inquiries whose summary was already asked for in this visit, so it is asked for once. */
+const asked = new Set<string>();
 
 const action =
   "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 font-body font-medium text-[15px] text-brand-onyx border border-brand-onyx/40 px-5 py-3 hover:bg-brand-onyx hover:text-white transition-colors [&_svg]:size-4";
 
-const InquiryDetail = ({ inquiry, sameDay, userId, onBack, onOpen, onStatus }: Props) => {
+const InquiryDetail = ({ inquiry, sameDay, userId, onBack, onOpen, onStatus, onSummarized }: Props) => {
   const [replied, setReplied] = useState(false);
   const [error, setError] = useState("");
+  const [writing, setWriting] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const { service, city, text } = parseMessage(inquiry.message);
 
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, []);
+
+  // Inquiries from before summaries existed, or whose summary failed, get one when opened.
+  useEffect(() => {
+    if (inquiry.ai_summary || asked.has(inquiry.id)) return;
+    asked.add(inquiry.id);
+    setWriting(true);
+    supabase.functions
+      .invoke("summarize-inquiry", { body: { id: inquiry.id } })
+      .then(({ error: summaryError }) => {
+        if (summaryError) console.error("Summary error:", summaryError);
+        return onSummarized();
+      })
+      .catch((summaryError) => console.error("Summary error:", summaryError))
+      .finally(() => setWriting(false));
+  }, [inquiry.id, inquiry.ai_summary, onSummarized]);
 
   const change = async (status: Status) => {
     setError("");
@@ -46,6 +69,7 @@ const InquiryDetail = ({ inquiry, sameDay, userId, onBack, onOpen, onStatus }: P
   const facts: [string, string][] = [
     ["Event", inquiry.event_type],
     ["Date", inquiry.event_date ? `${formatEventDate(inquiry.event_date)} (${countdown(inquiry.event_date).toLowerCase()})` : "Not given"],
+    ["Package", opportunity(inquiry.package) || "Not chosen (sent before packages were asked)"],
     ...(service ? [["Wants", service] as [string, string]] : []),
     ...(city ? [["Where", city] as [string, string]] : []),
     ["Received", new Date(inquiry.created_at).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })],
@@ -107,6 +131,14 @@ const InquiryDetail = ({ inquiry, sameDay, userId, onBack, onOpen, onStatus }: P
           .
         </div>
       )}
+
+      <section aria-labelledby="summary-heading" className="bg-brand-warm-white border border-brand-beige p-5 sm:p-6">
+        <h3 id="summary-heading" className="font-body font-medium text-sm text-brand-onyx">Summary</h3>
+        <p role={writing ? "status" : undefined} className={`font-body text-base leading-relaxed break-words mt-2 ${inquiry.ai_summary ? "text-brand-onyx" : "text-muted-foreground"}`}>
+          {inquiry.ai_summary || (writing ? "Writing a summary..." : "No summary yet. It will be tried again the next time you open this inquiry.")}
+        </p>
+        {inquiry.ai_summary && <p className="font-body text-xs text-muted-foreground mt-2">Written by AI from the inquiry below. Check the details before you quote.</p>}
+      </section>
 
       <section aria-label="Inquiry" className="bg-white border border-brand-beige p-5 sm:p-6">
         <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-4">

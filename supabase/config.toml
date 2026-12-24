@@ -1,1 +1,4 @@
 project_id = "qenfscvhdyjwtsedgajb"
+
+[functions.summarize-inquiry]
+verify_jwt = false

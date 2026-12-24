@@ -1,4 +1,5 @@
 import { countdown, formatEventDate, isPast, parseMessage, waitingFor, type Inquiry } from "@/lib/inquiry";
+import { opportunity } from "@/lib/packages";
 import StatusTag from "./StatusTag";
 
 interface Props {
@@ -10,6 +11,7 @@ interface Props {
 const InquiryRow = ({ inquiry, active, onOpen }: Props) => {
   const { service, text } = parseMessage(inquiry.message);
   const past = isPast(inquiry);
+  const worth = opportunity(inquiry.package);
   return (
     <li>
       <button
@@ -28,7 +30,8 @@ const InquiryRow = ({ inquiry, active, onOpen }: Props) => {
           {inquiry.event_type}
           {inquiry.event_date ? `, ${formatEventDate(inquiry.event_date)}` : ", no date yet"}
         </span>
-        <span className="block font-body text-sm text-muted-foreground mt-1 truncate">{service || text}</span>
+        {worth && <span className="block font-body font-medium text-sm text-brand-bronze mt-1 truncate">{worth}</span>}
+        <span className="block font-body text-sm text-muted-foreground mt-1 truncate">{inquiry.ai_summary || service || text}</span>
         <span className="flex justify-between gap-3 font-body text-xs mt-2">
           <span className={past ? "text-muted-foreground" : "font-medium text-brand-bronze"}>
             {inquiry.event_date && !(past && inquiry.status === "new") ? countdown(inquiry.event_date) : ""}
