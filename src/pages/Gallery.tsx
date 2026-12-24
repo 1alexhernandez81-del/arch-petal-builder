@@ -71,7 +71,7 @@ const GalleryPage = () => {
       <section className="bg-brand-warm-white pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <ScrollReveal>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-brand-onyx mb-4">Gallery</h1>
+            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-brand-onyx mb-4">Event styling gallery</h1>
             <p className="font-body text-base text-muted-foreground">Looks we can create for you</p>
           </ScrollReveal>
         </div>

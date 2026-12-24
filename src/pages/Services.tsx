@@ -21,7 +21,7 @@ const ServicesPage = () => {
       <section className="bg-brand-warm-white pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <ScrollReveal>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-brand-onyx mb-4">Our services</h1>
+            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-brand-onyx mb-4">Event styling services in the Bay Area and Sacramento</h1>
             <p className="font-body text-sm text-muted-foreground">What each piece is, and where the price starts.</p>
           </ScrollReveal>
         </div>
