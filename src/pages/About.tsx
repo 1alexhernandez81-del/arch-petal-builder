@@ -1,9 +1,11 @@
+import Photo from "@/components/Photo";
+import { picture } from "@/lib/images";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import { useSEO } from "@/hooks/use-seo";
+const founderImg = picture("founder");
 
-import founderImg from "@/assets/founder.jpg";
 
 const values = [
   { title: "Elevated Design", desc: "Every detail is intentionally curated to create an experience that feels luxurious, polished, and uniquely yours." },
@@ -20,6 +22,7 @@ const AboutPage = () => {
   return (
   <div className="min-h-screen">
     <Navbar />
+      <main>
 
     <section className="bg-brand-warm-white pt-32 pb-16 md:pt-40 md:pb-20">
       <div className="max-w-4xl mx-auto px-6 text-center">
@@ -33,7 +36,7 @@ const AboutPage = () => {
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
         <ScrollReveal>
           <div className="aspect-[3/4] overflow-hidden">
-            <img src={founderImg} alt="Jasmine Hernandez, Founder & Creative Director" className="w-full h-full object-cover" />
+            <Photo photo={founderImg} alt="Jasmine Hernandez, Founder & Creative Director" sizes="(min-width: 768px) 45vw, 90vw" width={896} height={1200} priority className="w-full h-full object-cover" />
           </div>
         </ScrollReveal>
         <ScrollReveal>
@@ -69,8 +72,9 @@ const AboutPage = () => {
         </div>
       </div>
     </section>
+      </main>
 
-    <Footer />
+      <Footer />
   </div>
   );
 };

@@ -49,6 +49,7 @@ const PricingPage = () => {
   return (
   <div className="min-h-screen">
     <Navbar />
+      <main>
 
     {/* Hero */}
     <section className="bg-brand-warm-white pt-32 pb-16 md:pt-40 md:pb-20">
@@ -198,8 +199,9 @@ const PricingPage = () => {
         </ScrollReveal>
       </div>
     </section>
+      </main>
 
-    <Footer />
+      <Footer />
   </div>
   );
 };

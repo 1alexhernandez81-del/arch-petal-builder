@@ -1,3 +1,5 @@
+import Photo from "@/components/Photo";
+import { picture } from "@/lib/images";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -6,9 +8,13 @@ import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
 import { BOOKING_LINE, INSTAGRAM_URL, SITE_URL, packages, services, steps } from "@/data/site";
 import { testimonials } from "@/data/testimonials";
-import archImg from "@/assets/service-floral-arch.jpg";
-import balloonImg from "@/assets/service-balloon.jpg";
-import wideImg from "@/assets/hero.jpg";
+// Kept in /public so index.html can start loading it before the scripts arrive.
+const archImg = {
+  src: "/hero-arch-820.webp",
+  srcSet: "/hero-arch-400.webp 400w, /hero-arch-640.webp 640w, /hero-arch-820.webp 820w",
+};
+const balloonImg = picture("service-balloon");
+const wideImg = picture("hero");
 
 const promises = [
   { title: "Set up for you", desc: "Delivery, setup and breakdown come with every package." },
@@ -68,17 +74,10 @@ const Index = () => {
             </div>
             <div className="relative mx-auto w-full max-w-[380px] md:max-w-none">
               <div className="aspect-[4/5] overflow-hidden rounded-t-full">
-                <img
-                  src={archImg}
-                  alt="Round arch covered in ivory and blush roses over a garden aisle"
-                  width={1024}
-                  height={1024}
-                  fetchPriority="high"
-                  className="w-full h-full object-cover"
-                />
+                <Photo photo={archImg} alt="Round arch covered in ivory and blush roses over a garden aisle" sizes="(min-width: 1200px) 490px, (min-width: 768px) 40vw, (min-width: 428px) 380px, 88vw" width={820} height={1025} priority className="w-full h-full object-cover" />
               </div>
               <div className="absolute -bottom-6 -left-4 md:-left-12 w-[38%] aspect-[4/5] overflow-hidden rounded-t-full border-[6px] border-brand-warm-white">
-                <img src={balloonImg} alt="Cream and tan balloon garland arch" width={1024} height={1024} className="w-full h-full object-cover" />
+                <Photo photo={balloonImg} alt="Cream and tan balloon garland arch" sizes="180px" width={960} height={960} priority className="w-full h-full object-cover" />
               </div>
             </div>
           </div>
@@ -108,14 +107,7 @@ const Index = () => {
                 <ScrollReveal key={s.slug}>
                   <Link to={`/services#${s.slug}`} className="group block">
                     <div className="aspect-[4/3] overflow-hidden">
-                      <img
-                        src={s.img}
-                        alt={`${s.name} example`}
-                        loading="lazy"
-                        width={1280}
-                        height={960}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
+                      <Photo photo={s.img} alt={`${s.name} example`} sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw" width={960} height={720} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                     </div>
                     <div className="flex items-baseline justify-between gap-4 mt-5">
                       <h3 className="font-heading text-2xl text-brand-onyx group-hover:text-brand-bronze transition-colors">{s.name}</h3>
@@ -159,14 +151,7 @@ const Index = () => {
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-center">
             <ScrollReveal>
               <div className="aspect-[4/3] md:aspect-[4/5] overflow-hidden">
-                <img
-                  src={wideImg}
-                  alt="White and blush flower wall in a bright event space"
-                  loading="lazy"
-                  width={1600}
-                  height={1067}
-                  className="w-full h-full object-cover"
-                />
+                <Photo photo={wideImg} alt="White and blush flower wall in a bright event space" sizes="(min-width: 768px) 45vw, 90vw" width={960} height={640} className="w-full h-full object-cover" />
               </div>
             </ScrollReveal>
             <div>

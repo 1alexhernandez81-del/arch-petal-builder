@@ -1,271 +1,147 @@
-import { useState, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
+import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { Search } from "lucide-react";
+import { PrimaryWordmark } from "@/components/Logo";
+import EventCalendar from "@/components/admin/EventCalendar";
+import InquiryDetail from "@/components/admin/InquiryDetail";
+import InquiryRow from "@/components/admin/InquiryRow";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft } from "lucide-react";
+import { useInquiries } from "@/hooks/use-inquiries";
 import { useSEO } from "@/hooks/use-seo";
-import { formatEventDate } from "@/lib/inquiry";
-import type { Tables } from "@/integrations/supabase/types";
+import { STATUSES, STATUS_LABEL, bySoonest, isWaiting, matches, toCsv, type Inquiry, type Status } from "@/lib/inquiry";
 
-type Inquiry = Tables<"contact_submissions">;
-type Note = Tables<"inquiry_notes">;
+type Filter = "all" | Status;
+type View = "inquiries" | "events";
 
-const STATUS_OPTIONS = ["new", "contacted", "booked", "closed"] as const;
-const STATUS_COLORS: Record<string, string> = {
-  new: "bg-brand-sage/30 text-brand-onyx",
-  contacted: "bg-brand-champagne/30 text-brand-onyx",
-  booked: "bg-brand-blush/30 text-brand-onyx",
-  closed: "bg-brand-taupe/30 text-brand-onyx",
+const inFilter = (i: Inquiry, f: Filter) => f === "all" || (f === "new" ? isWaiting(i) : i.status === f);
+
+const EMPTY: Record<Filter, string> = {
+  all: "No inquiries yet. New ones from the website show up here.",
+  new: "You are all caught up. Nobody is waiting for a reply.",
+  contacted: "Nobody is marked contacted right now.",
+  booked: "No bookings yet. Mark an inquiry as booked and it shows up here.",
+  closed: "Nothing is closed.",
 };
 
 const AdminDashboard = () => {
-  const [inquiries, setInquiries] = useState<Inquiry[]>([]);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [notes, setNotes] = useState<Note[]>([]);
-  const [newNote, setNewNote] = useState("");
-  const [userId, setUserId] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [statusFilter, setStatusFilter] = useState<string>("all");
-  const navigate = useNavigate();
-  useSEO({ title: "Inquiries | Arch & Petal Co.", description: "Admin", noindex: true });
-  const { toast } = useToast();
+  const { inquiries, userId, error, reload, setStatus, signOut } = useInquiries();
+  const [params, setParams] = useSearchParams();
+  const [filter, setFilter] = useState<Filter>("all");
+  const [search, setSearch] = useState("");
+  const selectedId = params.get("id");
+  const view: View = params.get("view") === "events" ? "events" : "inquiries";
 
-  const fetchInquiries = useCallback(async () => {
-    let query = supabase.from("contact_submissions").select("*").order("created_at", { ascending: false });
-    if (statusFilter !== "all") query = query.eq("status", statusFilter);
-    const { data, error } = await query;
-    if (error) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
-      return;
-    }
-    setInquiries(data || []);
-  }, [statusFilter, toast]);
+  const all = useMemo(() => inquiries ?? [], [inquiries]);
+  const waiting = all.filter((i) => isWaiting(i)).length;
+  useSEO({ title: `${waiting ? `(${waiting}) ` : ""}Inquiries | Arch & Petal Co.`, description: "Admin", noindex: true });
 
-  useEffect(() => {
-    const init = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) { navigate("/admin/login", { replace: true }); return; }
-      const { data: isAdmin } = await supabase.rpc("has_role", {
-        _user_id: session.user.id, _role: "admin",
-      });
-      if (!isAdmin) { navigate("/admin/login", { replace: true }); return; }
-      setUserId(session.user.id);
-      setLoading(false);
-    };
-    init();
-  }, [navigate]);
-
-  useEffect(() => {
-    if (!loading) fetchInquiries();
-  }, [loading, fetchInquiries]);
-
-  const fetchNotes = async (inquiryId: string) => {
-    const { data } = await supabase
-      .from("inquiry_notes").select("*")
-      .eq("inquiry_id", inquiryId)
-      .order("created_at", { ascending: true });
-    setNotes(data || []);
-  };
-
-  const selectInquiry = (id: string) => {
-    setSelectedId(id);
-    setNewNote("");
-    fetchNotes(id);
-  };
-
-  const updateStatus = async (id: string, status: string) => {
-    const { error } = await supabase.from("contact_submissions").update({ status }).eq("id", id);
-    if (error) { toast({ title: "Error", description: error.message, variant: "destructive" }); return; }
-    fetchInquiries();
-  };
-
-  const addNote = async () => {
-    if (!newNote.trim() || !selectedId || !userId) return;
-    const { error } = await supabase.from("inquiry_notes").insert({
-      inquiry_id: selectedId, user_id: userId, content: newNote.trim(),
-    });
-    if (error) { toast({ title: "Error", description: error.message, variant: "destructive" }); return; }
-    setNewNote("");
-    fetchNotes(selectedId);
-  };
-
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-    navigate("/admin/login", { replace: true });
-  };
-
-  const selected = inquiries.find((i) => i.id === selectedId);
-
-  if (loading) return (
-    <div className="min-h-screen bg-brand-ivory flex items-center justify-center">
-      <p className="font-body text-muted-foreground">Loading...</p>
-    </div>
+  const shown = useMemo(
+    () => all.filter((i) => inFilter(i, filter) && matches(i, search)).sort(bySoonest()),
+    [all, filter, search],
   );
+  const selected = all.find((i) => i.id === selectedId);
+  const sameDay = selected?.event_date
+    ? all.filter((i) => i.id !== selected.id && i.event_date === selected.event_date && i.status !== "closed")
+    : [];
 
-  const counts = {
-    all: inquiries.length,
-    new: inquiries.filter(i => i.status === "new").length,
+  // The open inquiry lives in the address, so the phone's back button returns to the list.
+  const open = (id: string) => setParams({ id });
+  const show = (v: View) => setParams(v === "events" ? { view: "events" } : {});
+
+  const download = () => {
+    const url = URL.createObjectURL(new Blob(["\uFEFF" + toCsv(shown)], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "arch-and-petal-inquiries.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
+
+  const tab = (v: View) =>
+    `font-body text-[15px] py-4 border-b-2 transition-colors ${
+      view === v && !(selected && view === "events") ? "border-brand-bronze text-brand-onyx font-medium" : "border-transparent text-muted-foreground hover:text-brand-onyx"
+    }`;
 
   return (
-    <div className="min-h-screen bg-brand-ivory">
-      <header className="bg-white border-b border-brand-beige px-6 py-4 flex items-center justify-between">
-        <div>
-          <h1 className="font-heading text-xl text-brand-onyx tracking-[3px]">INQUIRIES</h1>
-          <p className="font-body text-[10px] text-muted-foreground tracking-[2px] uppercase mt-0.5">
-            Arch & Petal Co. Admin
-          </p>
-        </div>
-        <Button variant="outline" size="sm" onClick={handleLogout}>Sign Out</Button>
+    <div className="min-h-screen lg:h-screen flex flex-col bg-brand-ivory">
+      <header className="bg-white border-b border-brand-beige px-5 lg:px-8 flex items-center gap-5 lg:gap-10">
+        <PrimaryWordmark className="hidden sm:block w-36" />
+        <nav aria-label="Portal" className="flex gap-6">
+          <button type="button" onClick={() => show("inquiries")} aria-current={view === "inquiries" ? "page" : undefined} className={tab("inquiries")}>Inquiries</button>
+          <button type="button" onClick={() => show("events")} aria-current={view === "events" ? "page" : undefined} className={tab("events")}>Upcoming events</button>
+        </nav>
+        <button type="button" onClick={signOut} className="ml-auto font-body text-[15px] text-muted-foreground hover:text-brand-onyx py-4">Sign out</button>
       </header>
 
-      <div className="flex h-[calc(100vh-65px)]">
-        {/* Sidebar, hidden on mobile when detail is selected */}
-        <div className={`w-full md:w-[380px] border-r border-brand-beige bg-white overflow-y-auto ${selectedId ? "hidden md:block" : ""}`}>
-          <div className="p-4 border-b border-brand-beige flex gap-2 flex-wrap">
-            {["all", ...STATUS_OPTIONS].map((s) => (
-              <button
-                key={s}
-                onClick={() => setStatusFilter(s)}
-                className={`font-body text-[10px] uppercase tracking-[1.5px] px-3 py-1.5 transition-colors ${
-                  statusFilter === s
-                    ? "bg-brand-onyx text-white"
-                    : "bg-brand-beige/40 text-muted-foreground hover:bg-brand-beige"
-                }`}
-              >
-                {s} {s === "all" ? `(${counts.all})` : s === "new" ? `(${counts.new})` : ""}
-              </button>
-            ))}
-          </div>
-          {inquiries.length === 0 ? (
-            <p className="p-6 font-body text-sm text-muted-foreground text-center">No inquiries yet.</p>
-          ) : (
-            inquiries.map((inq) => (
-              <button
-                key={inq.id}
-                onClick={() => selectInquiry(inq.id)}
-                className={`w-full text-left p-4 border-b border-brand-beige/60 transition-colors hover:bg-brand-warm-white ${
-                  selectedId === inq.id ? "bg-brand-warm-white" : ""
-                }`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="font-body text-sm font-medium text-brand-onyx truncate">{inq.name}</p>
-                    <p className="font-body text-xs text-muted-foreground truncate">{inq.email}</p>
-                  </div>
-                  <span className={`font-body text-[9px] uppercase tracking-[1px] px-2 py-0.5 whitespace-nowrap ${STATUS_COLORS[inq.status]}`}>
-                    {inq.status}
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 mt-1.5">
-                  <span className="font-body text-xs text-brand-bronze">
-                    {inq.event_type}{inq.event_date ? `, ${formatEventDate(inq.event_date)}` : ""}
-                  </span>
-                  <span className="font-body text-xs text-muted-foreground">
-                    Sent {new Date(inq.created_at).toLocaleDateString()}
-                  </span>
-                </div>
-              </button>
-            ))
-          )}
+      {error && (
+        <div role="alert" className="bg-destructive text-white font-body text-[15px] px-5 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+          {error}
+          <button type="button" onClick={() => (userId ? reload() : window.location.reload())} className="underline underline-offset-4">Try again</button>
         </div>
+      )}
 
-        {/* Detail panel, full width on mobile when selected */}
-        <div className={`flex-1 flex-col overflow-y-auto ${selectedId ? "flex" : "hidden md:flex"}`}>
-          {!selected ? (
-            <div className="flex-1 flex items-center justify-center">
-              <p className="font-body text-sm text-muted-foreground">Select an inquiry to view details</p>
-            </div>
-          ) : (
-            <div className="flex-1 p-6 md:p-8">
-              <div className="max-w-2xl">
-                {/* Back button, mobile only */}
-                <button
-                  onClick={() => setSelectedId(null)}
-                  className="md:hidden flex items-center gap-1.5 font-body text-xs text-muted-foreground mb-6 hover:text-brand-onyx transition-colors"
-                >
-                  <ArrowLeft className="w-4 h-4" /> Back to inquiries
-                </button>
-
-                <div className="flex items-start justify-between mb-8">
-                  <div>
-                    <h2 className="font-heading text-2xl text-brand-onyx tracking-[2px]">{selected.name}</h2>
-                    <div className="flex flex-wrap items-center gap-4 mt-2">
-                      <a href={`mailto:${selected.email}`} className="font-body text-sm text-brand-bronze hover:underline">{selected.email}</a>
-                      {selected.phone && <a href={`tel:${selected.phone}`} className="font-body text-sm text-muted-foreground hover:underline">{selected.phone}</a>}
-                    </div>
-                  </div>
-                  <select
-                    value={selected.status}
-                    onChange={(e) => updateStatus(selected.id, e.target.value)}
-                    className="font-body text-xs uppercase tracking-[1px] bg-transparent border border-brand-beige px-3 py-1.5 text-brand-onyx cursor-pointer focus:outline-none focus:border-brand-champagne"
+      {inquiries === null ? (
+        !error && <p role="status" className="font-body text-base text-muted-foreground p-10 text-center">Loading your inquiries...</p>
+      ) : view === "events" ? (
+        <main className="flex-1 lg:overflow-y-auto"><h1 className="sr-only">Upcoming events</h1><EventCalendar inquiries={all} onOpen={open} /></main>
+      ) : (
+        <main className="flex-1 lg:grid lg:grid-cols-[minmax(360px,26rem)_1fr] lg:min-h-0">
+          <div className={`${selected ? "hidden lg:flex" : "flex"} flex-col bg-white border-r border-brand-beige lg:min-h-0`}>
+            <div className="px-5 pt-6 pb-4 border-b border-brand-beige">
+              <h1 className="font-heading text-4xl text-brand-onyx">
+                {waiting === 0 ? "All caught up" : waiting === 1 ? "1 person is waiting" : `${waiting} people are waiting`}
+              </h1>
+              <div className="relative mt-4">
+                <Search aria-hidden className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <label htmlFor="inquiry-search" className="sr-only">Search inquiries</label>
+                <input
+                  id="inquiry-search"
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search name, phone or message"
+                  className="w-full font-body text-base text-brand-onyx bg-white border border-brand-taupe/70 pl-10 pr-3 py-2.5 placeholder:text-muted-foreground focus:outline-none focus:border-brand-bronze focus:ring-1 focus:ring-brand-bronze"
+                />
+              </div>
+              <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-2 mt-3">
+                {(["all", ...STATUSES] as Filter[]).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    aria-pressed={filter === f}
+                    onClick={() => setFilter(f)}
+                    className={`font-body text-sm px-3 py-2 border transition-colors ${
+                      filter === f ? "bg-brand-onyx border-brand-onyx text-white" : "border-brand-beige text-brand-onyx hover:border-brand-bronze"
+                    }`}
                   >
-                    {STATUS_OPTIONS.map((s) => (
-                      <option key={s} value={s}>{s}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="grid grid-cols-2 gap-6 mb-8">
-                  <div>
-                    <p className="font-body text-[10px] uppercase tracking-[2px] text-brand-bronze mb-1">Event Type</p>
-                    <p className="font-body text-sm text-brand-onyx">{selected.event_type}</p>
-                  </div>
-                  <div>
-                    <p className="font-body text-[10px] uppercase tracking-[2px] text-brand-bronze mb-1">Event Date</p>
-                    <p className="font-body text-sm text-brand-onyx">
-                      {selected.event_date ? formatEventDate(selected.event_date) : "Not specified"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-body text-[10px] uppercase tracking-[2px] text-brand-bronze mb-1">Submitted</p>
-                    <p className="font-body text-sm text-brand-onyx">
-                      {new Date(selected.created_at).toLocaleString()}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mb-10">
-                  <p className="font-body text-[10px] uppercase tracking-[2px] text-brand-bronze mb-2">Message</p>
-                  <p className="font-body text-sm text-brand-onyx leading-relaxed whitespace-pre-line bg-brand-warm-white p-4">
-                    {selected.message}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="font-body text-[10px] uppercase tracking-[2px] text-brand-bronze mb-4">Notes</p>
-                  <div className="space-y-3 mb-4">
-                    {notes.length === 0 && (
-                      <p className="font-body text-xs text-muted-foreground italic">No notes yet</p>
-                    )}
-                    {notes.map((note) => (
-                      <div key={note.id} className="bg-white border border-brand-beige/60 p-3">
-                        <p className="font-body text-sm text-brand-onyx">{note.content}</p>
-                        <p className="font-body text-[10px] text-muted-foreground mt-1">
-                          {new Date(note.created_at).toLocaleString()}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="flex gap-2">
-                    <textarea
-                      value={newNote}
-                      onChange={(e) => setNewNote(e.target.value)}
-                      placeholder="Add a note..."
-                      rows={2}
-                      className="flex-1 bg-transparent border border-brand-beige font-body text-sm text-brand-onyx placeholder:text-muted-foreground p-3 focus:outline-none focus:border-brand-champagne resize-none"
-                    />
-                    <Button onClick={addNote} disabled={!newNote.trim()} className="self-end">
-                      Add
-                    </Button>
-                  </div>
-                </div>
+                    {f === "all" ? "All" : STATUS_LABEL[f]} {all.filter((i) => inFilter(i, f)).length}
+                  </button>
+                ))}
               </div>
             </div>
-          )}
-        </div>
-      </div>
+            <div className="flex-1 lg:overflow-y-auto">
+              {shown.length === 0 ? (
+                <p className="font-body text-base text-muted-foreground px-5 py-14 text-center">{search ? `Nothing matches "${search}".` : EMPTY[filter]}</p>
+              ) : (
+                <>
+                  <ul>{shown.map((i) => <InquiryRow key={i.id} inquiry={i} active={i.id === selectedId} onOpen={open} />)}</ul>
+                  <div className="p-5">
+                    <Button type="button" variant="outline" size="sm" onClick={download}>Download as a spreadsheet</Button>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+
+          <div className={`${selected ? "block" : "hidden lg:block"} lg:overflow-y-auto`}>
+            {selected && userId ? (
+              <InquiryDetail key={selected.id} inquiry={selected} sameDay={sameDay} userId={userId} onBack={() => show("inquiries")} onOpen={open} onStatus={setStatus} />
+            ) : (
+              <p className="font-body text-base text-muted-foreground px-8 py-24 text-center">Choose someone from the list to read their message and write back.</p>
+            )}
+          </div>
+        </main>
+      )}
     </div>
   );
 };

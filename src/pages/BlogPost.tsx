@@ -1,3 +1,4 @@
+import Photo from "@/components/Photo";
 import { useParams, Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -31,6 +32,7 @@ const BlogPostPage = () => {
   return (
     <div className="min-h-screen">
       <Navbar />
+      <main>
 
       <section className="bg-brand-warm-white pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="max-w-3xl mx-auto px-6">
@@ -45,7 +47,7 @@ const BlogPostPage = () => {
 
       <section className="bg-white py-20 md:py-28 px-6">
         <div className="max-w-3xl mx-auto">
-          <img src={post.image} alt="" className="w-full aspect-[16/9] object-cover mb-12" />
+          <Photo photo={post.image} alt="" sizes="(min-width: 768px) 768px, 90vw" width={960} height={540} priority className="w-full aspect-[16/9] object-cover mb-12" />
           <article
             className="prose-custom"
             dangerouslySetInnerHTML={{ __html: post.body }}
@@ -60,6 +62,7 @@ const BlogPostPage = () => {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

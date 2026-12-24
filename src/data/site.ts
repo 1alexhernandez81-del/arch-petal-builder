@@ -1,9 +1,10 @@
-import flowerWallImg from "@/assets/flower-wall.jpg";
-import floralArchImg from "@/assets/floral-arch.jpg";
-import balloonImg from "@/assets/balloon-backdrop.jpg";
-import drapedImg from "@/assets/draped-backdrop.jpg";
-import stylingImg from "@/assets/event-styling.jpg";
-import fullDesignImg from "@/assets/full-design.jpg";
+import { picture, type Picture } from "@/lib/images";
+const flowerWallImg = picture("flower-wall");
+const floralArchImg = picture("floral-arch");
+const balloonImg = picture("balloon-backdrop");
+const drapedImg = picture("draped-backdrop");
+const stylingImg = picture("event-styling");
+const fullDesignImg = picture("full-design");
 
 export const SITE_URL = "https://www.archandpetal.com";
 export const INSTAGRAM_URL = "https://instagram.com/archandpetal";
@@ -17,7 +18,7 @@ export interface Service {
   name: string;
   short: string;
   desc: string;
-  img: string;
+  img: Picture;
   price: string;
 }
 

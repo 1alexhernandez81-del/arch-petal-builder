@@ -1,90 +1,73 @@
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import AdminCard from "@/components/admin/AdminCard";
+import PasswordField from "@/components/admin/PasswordField";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
-import { useToast } from "@/hooks/use-toast";
-import { Eye, EyeOff } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const AdminResetPassword = () => {
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [state, setState] = useState<"checking" | "ready" | "expired" | "done">("checking");
+  const [error, setError] = useState("");
   const navigate = useNavigate();
-  const { toast } = useToast();
-  useSEO({ title: "Admin | Arch & Petal Co.", description: "Admin", noindex: true });
+  useSEO({ title: "New password | Arch & Petal Co.", description: "Admin", noindex: true });
 
   useEffect(() => {
-    // Listen for the PASSWORD_RECOVERY event from the hash fragment
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") {
-        setReady(true);
-      }
+      if (event === "PASSWORD_RECOVERY") setState("ready");
     });
-    return () => subscription.unsubscribe();
+    // The link may already have been read before this page loaded, so check for its session too.
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session) setState((s) => (s === "checking" ? "ready" : s));
+    });
+    const timer = setTimeout(() => setState((s) => (s === "checking" ? "expired" : s)), 5000);
+    return () => {
+      subscription.unsubscribe();
+      clearTimeout(timer);
+    };
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password.length < 6) {
-      toast({ title: "Error", description: "Password must be at least 6 characters.", variant: "destructive" });
+    setLoading(true);
+    setError("");
+    const { error: updateError } = await supabase.auth.updateUser({ password });
+    setLoading(false);
+    if (updateError) {
+      setError(updateError.message);
       return;
     }
-    setLoading(true);
-    try {
-      const { error } = await supabase.auth.updateUser({ password });
-      if (error) throw error;
-      toast({ title: "Password Updated", description: "You can now sign in with your new password." });
-      setTimeout(() => navigate("/admin/login", { replace: true }), 2000);
-    } catch (err: any) {
-      toast({ title: "Error", description: err.message, variant: "destructive" });
-    } finally {
-      setLoading(false);
-    }
+    setState("done");
+    setTimeout(() => navigate("/admin", { replace: true }), 1200);
   };
 
-  const inputClass =
-    "w-full bg-transparent border-b border-brand-beige font-body text-sm text-brand-onyx placeholder:text-muted-foreground py-3 px-0 focus:outline-none focus:border-brand-champagne transition-colors";
+  if (state === "expired") {
+    return (
+      <AdminCard title="This link has expired" intro="Reset links work once and for a short time. Ask for a new one.">
+        <Button asChild size="lg" className="w-full">
+          <Link to="/admin/forgot-password">Send a new link</Link>
+        </Button>
+      </AdminCard>
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-brand-ivory flex items-center justify-center px-6">
-      <div className="w-full max-w-sm">
-        <div className="text-center mb-12">
-          <h1 className="font-heading text-3xl text-brand-onyx tracking-[4px]">NEW PASSWORD</h1>
-          <p className="font-body text-xs text-muted-foreground mt-2 tracking-[2px] uppercase">
-            Enter your new password
-          </p>
-        </div>
-        {!ready ? (
-          <p className="font-body text-sm text-muted-foreground text-center">Verifying reset link...</p>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="relative">
-              <input
-                type={showPassword ? "text" : "password"}
-                placeholder="New Password"
-                required
-                minLength={6}
-                className={inputClass}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-0 top-1/2 -translate-y-1/2 text-muted-foreground/60 hover:text-brand-onyx transition-colors"
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-            <Button type="submit" size="lg" className="w-full" disabled={loading}>
-              {loading ? "Updating..." : "Update Password"}
-            </Button>
-          </form>
-        )}
-      </div>
-    </div>
+    <AdminCard
+      title={state === "done" ? "Password saved" : "Set a new password"}
+      intro={state === "checking" ? "Checking your link..." : state === "done" ? "Opening your inquiries..." : "Use at least 8 characters."}
+    >
+      {state === "ready" && (
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <PasswordField id="r-password" label="New password" value={password} onChange={setPassword} autoComplete="new-password" minLength={8} />
+          {error && <p role="alert" className="font-body text-sm text-destructive">{error}</p>}
+          <Button type="submit" size="lg" className="w-full" disabled={loading}>
+            {loading ? "Saving..." : "Save password"}
+          </Button>
+        </form>
+      )}
+    </AdminCard>
   );
 };
 

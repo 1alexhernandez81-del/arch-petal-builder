@@ -1,9 +1,10 @@
-import galleryBackdrop2Img from "@/assets/gallery-backdrop-2.jpg";
-import eventStylingImg from "@/assets/event-styling.jpg";
-import drapedBackdropImg from "@/assets/draped-backdrop.jpg";
-import flowerWallImg from "@/assets/flower-wall.jpg";
-import galleryEvent2Img from "@/assets/gallery-event-2.jpg";
-import galleryArch2Img from "@/assets/gallery-arch-2.jpg";
+import { picture, type Picture } from "@/lib/images";
+const galleryBackdrop2Img = picture("gallery-backdrop-2");
+const eventStylingImg = picture("event-styling");
+const drapedBackdropImg = picture("draped-backdrop");
+const flowerWallImg = picture("flower-wall");
+const galleryEvent2Img = picture("gallery-event-2");
+const galleryArch2Img = picture("gallery-arch-2");
 
 export interface BlogPost {
   id: number;
@@ -12,7 +13,7 @@ export interface BlogPost {
   category: string;
   excerpt: string;
   date: string;
-  image: string;
+  image: Picture;
   body: string;
 }
 

@@ -1,3 +1,4 @@
+import Photo from "@/components/Photo";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -15,6 +16,7 @@ const ServicesPage = () => {
   return (
     <div className="min-h-screen">
       <Navbar />
+      <main>
 
       <section className="bg-brand-warm-white pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
@@ -30,7 +32,7 @@ const ServicesPage = () => {
           <div className={`max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center ${i % 2 !== 0 ? "md:[direction:rtl]" : ""}`}>
             <ScrollReveal className={i % 2 !== 0 ? "md:[direction:ltr]" : ""}>
               <div className="aspect-[4/3] md:aspect-[4/5] overflow-hidden">
-                <img src={s.img} alt={`${s.name} installation`} loading="lazy" className="w-full h-full object-cover" />
+                <Photo photo={s.img} alt={`${s.name} installation`} sizes="(min-width: 768px) 45vw, 90vw" width={960} height={720} priority={i === 0} className="w-full h-full object-cover" />
               </div>
             </ScrollReveal>
             <ScrollReveal className={i % 2 !== 0 ? "md:[direction:ltr]" : ""}>
@@ -58,6 +60,7 @@ const ServicesPage = () => {
           </ScrollReveal>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

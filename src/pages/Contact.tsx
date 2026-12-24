@@ -3,7 +3,6 @@ import { useSearchParams } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
 import { useSEO } from "@/hooks/use-seo";
 import { buildMessage } from "@/lib/inquiry";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/data/site";
@@ -44,6 +43,9 @@ const emptyForm = {
   message: "",
 };
 
+/** The database code loads when someone starts the form, not when the page opens. */
+const loadDatabase = () => import("@/integrations/supabase/client");
+
 const todayLocal = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -73,6 +75,7 @@ const ContactPage = () => {
     e.preventDefault();
     setStatus("sending");
     try {
+      const { supabase } = await loadDatabase();
       const { error } = await supabase.from("contact_submissions").insert({
         name: form.name.trim(),
         email: form.email.trim(),
@@ -142,7 +145,7 @@ const ContactPage = () => {
               </Button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="bg-white border border-brand-beige p-6 md:p-10 grid sm:grid-cols-2 gap-6">
+            <form onSubmit={handleSubmit} onFocus={() => void loadDatabase()} className="bg-white border border-brand-beige p-6 md:p-10 grid sm:grid-cols-2 gap-6">
               <div className="sm:col-span-2">
                 <label htmlFor="c-name" className={label}>Your name</label>
                 <input id="c-name" type="text" required maxLength={100} autoComplete="name" className={field} value={form.name} onChange={set("name")} />

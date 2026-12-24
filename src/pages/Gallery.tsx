@@ -1,3 +1,5 @@
+import Photo from "@/components/Photo";
+import { picture } from "@/lib/images";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
@@ -5,23 +7,23 @@ import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
-import flowerWallImg from "@/assets/flower-wall.jpg";
-import floralArchImg from "@/assets/floral-arch.jpg";
-import balloonImg from "@/assets/balloon-backdrop.jpg";
-import drapedImg from "@/assets/draped-backdrop.jpg";
-import stylingImg from "@/assets/event-styling.jpg";
-import fullDesignImg from "@/assets/full-design.jpg";
-import gFlower1 from "@/assets/gallery-flower-1.jpg";
-import gFlower2 from "@/assets/gallery-flower-2.jpg";
-import gFlower3 from "@/assets/gallery-flower-3.jpg";
-import gArch1 from "@/assets/gallery-arch-1.jpg";
-import gArch2 from "@/assets/gallery-arch-2.jpg";
-import gArch3 from "@/assets/gallery-arch-3.jpg";
-import gBackdrop1 from "@/assets/gallery-backdrop-1.jpg";
-import gBackdrop2 from "@/assets/gallery-backdrop-2.jpg";
-import gBackdrop3 from "@/assets/gallery-backdrop-3.jpg";
-import gEvent1 from "@/assets/gallery-event-1.jpg";
-import gEvent2 from "@/assets/gallery-event-2.jpg";
+const flowerWallImg = picture("flower-wall");
+const floralArchImg = picture("floral-arch");
+const balloonImg = picture("balloon-backdrop");
+const drapedImg = picture("draped-backdrop");
+const stylingImg = picture("event-styling");
+const fullDesignImg = picture("full-design");
+const gFlower1 = picture("gallery-flower-1");
+const gFlower2 = picture("gallery-flower-2");
+const gFlower3 = picture("gallery-flower-3");
+const gArch1 = picture("gallery-arch-1");
+const gArch2 = picture("gallery-arch-2");
+const gArch3 = picture("gallery-arch-3");
+const gBackdrop1 = picture("gallery-backdrop-1");
+const gBackdrop2 = picture("gallery-backdrop-2");
+const gBackdrop3 = picture("gallery-backdrop-3");
+const gEvent1 = picture("gallery-event-1");
+const gEvent2 = picture("gallery-event-2");
 
 const categories = ["All", "Flower Walls", "Arches", "Backdrops", "Events"];
 
@@ -66,6 +68,7 @@ const GalleryPage = () => {
   return (
     <div className="min-h-screen">
       <Navbar />
+      <main>
 
       <section className="bg-brand-warm-white pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
@@ -108,12 +111,7 @@ const GalleryPage = () => {
                     className="overflow-hidden"
                     style={{ aspectRatio: aspectRatios[(item.id - 1) % aspectRatios.length] }}
                   >
-                    <img
-                      src={item.img}
-                      alt={item.label}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
+                    <Photo photo={item.img} alt={item.label} sizes="(min-width: 1024px) 370px, (min-width: 640px) 45vw, 90vw" width={960} height={960} priority={item.id === 1} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   </div>
                   <div className="absolute inset-0 bg-brand-onyx/0 group-hover:bg-brand-onyx/30 transition-all duration-500 flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100">
                     <span className="font-body text-sm text-white">{item.label}</span>
@@ -143,7 +141,7 @@ const GalleryPage = () => {
               const item = galleryItems.find((g) => g.id === lightbox);
               if (!item) return null;
               return (
-                <img src={item.img} alt={item.label} className="w-full object-contain max-h-[80vh]" />
+                <img src={item.img.src} alt={item.label} className="w-full object-contain max-h-[80vh]" />
               );
             })()}
             <button
@@ -156,6 +154,7 @@ const GalleryPage = () => {
           </div>
         </div>
       )}
+      </main>
 
       <Footer />
     </div>

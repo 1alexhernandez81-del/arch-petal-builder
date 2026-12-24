@@ -1,3 +1,4 @@
+import Photo from "@/components/Photo";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -14,6 +15,7 @@ const BlogPage = () => {
   return (
     <div className="min-h-screen">
       <Navbar />
+      <main>
 
       <section className="bg-brand-warm-white pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
@@ -31,7 +33,7 @@ const BlogPage = () => {
               <ScrollReveal key={post.id}>
                 <Link to={`/blog/${post.slug}`} className="block group">
                   <div className="hover:-translate-y-1 transition-transform duration-300">
-                    <img src={post.image} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                    <Photo photo={post.image} alt="" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 90vw" width={960} height={720} className="aspect-[4/3] w-full object-cover" />
                     <div className="pt-4">
                       <p className="font-body text-sm text-brand-bronze mb-2">{post.category}</p>
                       <h2 className="font-heading text-2xl text-brand-onyx mb-2 group-hover:text-brand-bronze transition-colors">{post.title}</h2>
@@ -45,6 +47,7 @@ const BlogPage = () => {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>
