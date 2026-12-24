@@ -46,7 +46,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Draped Fabric Backdrop Ideas</h2>
 <h3>Sheer White Draping with Fairy Lights</h3>
-<p>Flowing sheer white fabric draped behind the gift table or dessert display adds romance and softness. When layered with string lights, the effect is warm and inviting, perfect for evening baby showers at Bay Area restaurants or loft venues.</p>
+<p>Flowing sheer white fabric used as a photo backdrop adds romance and softness. When layered with string lights, the effect is warm and inviting, perfect for evening baby showers at Bay Area restaurants or loft venues.</p>
 <h3>Layered Fabric with Floral Accents</h3>
 <p>Combine draped fabric with silk floral clusters at the top corners or cascading down the sides. This mixed-material approach adds dimension and creates a high-end look that photographs beautifully.</p>
 
@@ -191,7 +191,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Organic Balloon Arches and Garlands</h2>
 <p>The organic balloon garland is the signature element of modern birthday party decor. Unlike structured balloon arches that use a rigid frame and evenly spaced balloons, organic garlands feature clusters of varying sizes arranged in a natural, flowing pattern. The effect is effortless and artistic.</p>
-<p>Organic garlands can be styled on an arch frame, draped along a wall, cascading down a staircase, or framing a dessert table. The versatility makes them perfect for any venue and any birthday theme.</p>
+<p>Organic garlands can be styled on an arch frame, draped along a wall, cascading down a staircase, or framing a photo area. The versatility makes them perfect for any venue and any birthday theme.</p>
 
 <h2>Color Palette Ideas by Age Group</h2>
 <h3>First Birthdays and Toddlers</h3>

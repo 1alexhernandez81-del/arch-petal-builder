@@ -18,13 +18,12 @@ const aLaCarteItems = [
   { name: "Arch with Balloon Garland", desc: "Custom color palette balloon garland styled on arch. Organic or structured.", price: "From $550" },
   { name: "Arch with Silk Florals", desc: "Premium silk floral arrangements styled on arch. Reusable and photo-perfect.", price: "From $650" },
   { name: "Flower Wall Backdrop", desc: "8x8 silk flower wall. Stunning photo backdrop for any event.", price: "From $500" },
-  { name: "Balloon Backdrop", desc: "Custom balloon installation as standalone backdrop. Great for dessert tables.", price: "From $400" },
+  { name: "Balloon Backdrop", desc: "Custom balloon installation as standalone backdrop. A photo-ready focal point for your event.", price: "From $400" },
 ];
 
 const addOns = [
   { name: "Custom neon sign rental", price: "From $150" },
   { name: "Balloon garland accent (6-10 ft)", price: "From $250" },
-  { name: "Table styling (dessert or gift table)", price: "From $200" },
   { name: "Additional arch styling", price: "From $350" },
   { name: "Custom signage (welcome sign, seating chart)", price: "From $100" },
   { name: "Extended rental (multi-day)", price: "From $150" },

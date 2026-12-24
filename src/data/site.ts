@@ -59,8 +59,8 @@ export const services: Service[] = [
   {
     slug: "custom-event-styling",
     name: "Custom Event Styling",
-    short: "Tables, signage, welcome areas and dessert displays that match.",
-    desc: "Every celebration is unique, and our custom styling packages are designed to bring your personal vision to life. From concept development to on-site installation, we handle every detail, including centerpieces, signage, welcome areas, and dessert displays, for a cohesive and elevated look throughout.",
+    short: "Signage, welcome areas and accent pieces that match.",
+    desc: "Every celebration is unique, and our custom styling packages are designed to bring your personal vision to life. From concept development to on-site installation, we handle every detail, including centerpieces, signage, and welcome areas, for a cohesive and elevated look throughout.",
     img: stylingImg,
     price: "$1,000",
   },

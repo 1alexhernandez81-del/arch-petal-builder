@@ -21,7 +21,6 @@ const gArch2 = picture("gallery-arch-2");
 const gArch3 = picture("gallery-arch-3");
 const gBackdrop1 = picture("gallery-backdrop-1");
 const gBackdrop2 = picture("gallery-backdrop-2");
-const gBackdrop3 = picture("gallery-backdrop-3");
 const gEvent1 = picture("gallery-event-1");
 const gEvent2 = picture("gallery-event-2");
 
@@ -40,7 +39,6 @@ const galleryItems = [
   { id: 10, category: "Backdrops", img: gBackdrop1, label: "Nude & Chrome Balloon Wall" },
   { id: 11, category: "Backdrops", img: gBackdrop2, label: "Pastel Welcome Backdrop" },
   { id: 12, category: "Backdrops", img: drapedImg, label: "Sheer Draped Backdrop" },
-  { id: 13, category: "Backdrops", img: gBackdrop3, label: "Dessert Table Backdrop" },
   { id: 14, category: "Events", img: stylingImg, label: "Styled Baby Shower" },
   { id: 15, category: "Events", img: fullDesignImg, label: "Grand Reception Design" },
   { id: 16, category: "Events", img: gEvent1, label: "Intimate Bridal Celebration" },
